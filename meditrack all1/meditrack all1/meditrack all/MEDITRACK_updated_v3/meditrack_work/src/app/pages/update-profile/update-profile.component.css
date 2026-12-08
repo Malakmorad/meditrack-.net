@@ -1,0 +1,408 @@
+.profile-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #cbcdd4 0%, #ceb7e6 100%);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .progress-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+    max-width: 800px;
+    width: 100%;
+  }
+  
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .step-number {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+  }
+  
+  .step.active .step-number {
+    background: white;
+    color: #667eea;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  
+  .step.completed .step-number {
+    background: #10b981;
+    color: white;
+  }
+  
+  .step span {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  
+  .step.active span {
+    color: white;
+    font-weight: 600;
+  }
+  
+  .step-line {
+    width: 80px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 0 10px;
+    transition: all 0.3s ease;
+  }
+  
+  .step-line.completed {
+    background: #10b981;
+  }
+  
+  .profile-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+  
+  .main-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  
+  .main-subtitle {
+    color: #6b7280;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  
+  .form-step h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 8px;
+  }
+  
+  .step-desc {
+    color: #6b7280;
+    margin-bottom: 30px;
+  }
+  
+  /* Photo Upload */
+  .photo-upload-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .photo-preview {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 4px dashed #d1d5db;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  
+  .photo-preview:hover {
+    border-color: #667eea;
+    transform: scale(1.05);
+  }
+  
+  .photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .upload-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #9ca3af;
+  }
+  
+  .upload-placeholder mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+  
+  .upload-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6b7280;
+    font-size: 0.875rem;
+  }
+  
+  /* Job Types */
+  .job-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  
+  .job-type-card {
+    position: relative;
+    padding: 24px;
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  
+  .job-type-card:hover {
+    border-color: #667eea;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+  }
+  
+  .job-type-card.selected {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+  }
+  
+  .job-type-card input {
+    position: absolute;
+    opacity: 0;
+  }
+  
+  .job-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .job-icon mat-icon {
+    color: white;
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+  }
+  
+  .job-title {
+    font-weight: 600;
+    color: #1f2937;
+  }
+  
+  /* File Upload */
+  .file-upload-card {
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  
+  .file-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    color: #1f2937;
+  }
+  
+  .file-header .required {
+    margin-left: auto;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+  }
+  
+  .file-upload-area {
+    border: 2px dashed #d1d5db;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .file-upload-area:hover {
+    border-color: #667eea;
+    background: #f9fafb;
+  }
+  
+  .file-upload-area mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #9ca3af;
+  }
+  
+  .file-upload-area mat-icon.success {
+    color: #10b981;
+  }
+  
+  .file-name {
+    color: #10b981;
+    font-weight: 500;
+  }
+  
+  .uploaded-files {
+    margin-top: 16px;
+  }
+  
+  .file-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  
+  .file-item mat-icon {
+    color: #667eea;
+  }
+  
+  .file-item span {
+    flex: 1;
+    font-size: 0.875rem;
+  }
+  
+  /* Availability */
+  .availability-section {
+    margin: 24px 0;
+  }
+  
+  .section-label {
+    display: block;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 16px;
+  }
+  
+  .availability-options {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  
+  /* Buttons */
+  .button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  
+  .btn-back, .btn-next, .btn-submit {
+    padding: 12px 32px !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  
+  .btn-next, .btn-submit {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    margin-left: auto;
+  }
+  
+  .btn-next:disabled, .btn-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .full-width {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .profile-card {
+      padding: 24px;
+    }
+    
+    .progress-steps {
+      flex-wrap: wrap;
+    }
+    
+    .step-line {
+      width: 40px;
+    }
+    
+    .job-types {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+/* Personal Info Step */
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+.half-width {
+  flex: 1;
+}
+.full-width {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .half-width {
+    width: 100%;
+  }
+}
+
+.api-error {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #856404;
+  text-align: center;
+}

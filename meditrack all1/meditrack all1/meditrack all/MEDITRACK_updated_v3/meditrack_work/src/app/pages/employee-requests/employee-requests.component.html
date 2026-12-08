@@ -1,0 +1,136 @@
+<div class="page-wrapper">
+  <h2 class="page-title">Booking Requests</h2>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab" [class.active]="activeTab === 'pending'" (click)="activeTab = 'pending'">
+      Pending <span class="tab-count" *ngIf="pendingRequests.length">{{ pendingRequests.length }}</span>
+    </button>
+    <button class="tab" [class.active]="activeTab === 'accepted'" (click)="activeTab = 'accepted'">
+      Accepted
+    </button>
+    <button class="tab" [class.active]="activeTab === 'rejected'" (click)="activeTab = 'rejected'">
+      Rejected
+    </button>
+  </div>
+
+  <!-- Pending -->
+  <div *ngIf="activeTab === 'pending'">
+    <div class="empty-state" *ngIf="pendingRequests.length === 0">
+      <mat-icon>inbox</mat-icon>
+      <p>No pending requests</p>
+    </div>
+
+    <div class="request-card" *ngFor="let req of pendingRequests">
+      <div class="req-header">
+        <div class="client-info">
+          <div class="client-avatar">{{ req.clientInitials }}</div>
+          <div>
+            <div class="client-name">{{ req.clientName }}</div>
+            <div class="req-meta">
+              <mat-icon>location_on</mat-icon>{{ req.location }}
+              &nbsp;·&nbsp;
+              <mat-icon>calendar_today</mat-icon>{{ req.date }}
+            </div>
+          </div>
+        </div>
+        <span class="status-badge pending">Pending</span>
+      </div>
+
+      <!-- Hours counter -->
+      <div class="counter-section">
+        <div class="counter-row">
+          <span class="counter-label">Hours</span>
+          <button class="counter-btn" (click)="changeHours(req, -1)">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span class="counter-value">{{ req.hours }}</span>
+          <button class="counter-btn" (click)="changeHours(req, 1)">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+        <div class="price-row">
+          <span class="price-label">Total price</span>
+          <span class="price-value">{{ req.hours * req.pricePerHour }} EGP</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-accept" (click)="acceptRequest(req)">
+          <mat-icon>check</mat-icon> Accept
+        </button>
+        <button class="btn-reject" (click)="rejectRequest(req)">
+          <mat-icon>close</mat-icon> Reject
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accepted -->
+  <div *ngIf="activeTab === 'accepted'">
+    <div class="empty-state" *ngIf="acceptedRequests.length === 0">
+      <mat-icon>check_circle_outline</mat-icon>
+      <p>No accepted requests yet</p>
+    </div>
+    <div class="request-card accepted" *ngFor="let req of acceptedRequests">
+      <div class="req-header">
+        <div class="client-info">
+          <div class="client-avatar accepted">{{ req.clientInitials }}</div>
+          <div>
+            <div class="client-name">{{ req.clientName }}</div>
+            <div class="req-meta">
+              <mat-icon>location_on</mat-icon>{{ req.location }}
+              &nbsp;·&nbsp;
+              <mat-icon>calendar_today</mat-icon>{{ req.date }}
+            </div>
+          </div>
+        </div>
+        <span class="status-badge accepted">Accepted</span>
+      </div>
+      <div class="price-row" style="padding:12px 0 0">
+        <span class="price-label">{{ req.hours }} hours ×  {{ req.pricePerHour }} EGP</span>
+        <span class="price-value">{{ req.hours * req.pricePerHour }} EGP</span>
+      </div>
+      <div class="action-row" *ngIf="req.status === 'accepted' && !req.faceVerified">
+        <button class="btn-accept" (click)="startSession(req)">
+          <mat-icon>face</mat-icon> Start Session (Face Verify)
+        </button>
+      </div>
+      <div *ngIf="req.status === 'in_progress'" class="status-badge accepted" style="margin-top:12px">
+        Session In Progress ✓
+      </div>
+    </div>
+  </div>
+
+  <!-- Face Verify Modal -->
+  <div class="face-modal" *ngIf="showFaceVerify && employeeId">
+    <div class="face-modal-content">
+      <app-face-verify [employeeId]="employeeId" [bookingId]="selectedBookingId ?? undefined"
+        (verified)="onFaceVerified($event)"></app-face-verify>
+      <button (click)="showFaceVerify = false">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Rejected -->
+  <div *ngIf="activeTab === 'rejected'">
+    <div class="empty-state" *ngIf="rejectedRequests.length === 0">
+      <mat-icon>cancel</mat-icon>
+      <p>No rejected requests</p>
+    </div>
+    <div class="request-card rejected" *ngFor="let req of rejectedRequests">
+      <div class="req-header">
+        <div class="client-info">
+          <div class="client-avatar rejected">{{ req.clientInitials }}</div>
+          <div>
+            <div class="client-name">{{ req.clientName }}</div>
+            <div class="req-meta">
+              <mat-icon>location_on</mat-icon>{{ req.location }}
+            </div>
+          </div>
+        </div>
+        <span class="status-badge rejected">Rejected</span>
+      </div>
+    </div>
+  </div>
+
+</div>

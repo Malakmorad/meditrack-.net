@@ -1,0 +1,7 @@
+.footer {
+  font-family: 'Cairo', sans-serif;
+}
+.footer a:hover {
+  text-decoration: underline !important;
+  color: #ffc107 !important; /* bootstrap warning color or custom */
+}

@@ -1,0 +1,23 @@
+<button class="chat-fab" (click)="toggle()" title="AI Assistant">
+  💬
+</button>
+
+<div class="chat-panel" *ngIf="chat.isOpen()">
+  <div class="chat-header">
+    <strong>المساعد الذكي</strong>
+    <button class="close-btn" (click)="toggle()">×</button>
+  </div>
+
+  <div class="chat-messages">
+    <div *ngFor="let msg of chat.messages()" [class.user]="msg.role === 'user'" [class.bot]="msg.role === 'bot'" class="msg">
+      <div class="bubble">{{ msg.content }}</div>
+    </div>
+    <div *ngIf="chat.isTyping()" class="msg bot"><div class="bubble typing">يكتب...</div></div>
+    <div #messagesEnd></div>
+  </div>
+
+  <div class="chat-input">
+    <textarea [ngModel]="inputText()" (ngModelChange)="inputText.set($event)" (keydown)="onKeydown($event)" placeholder="اكتب رسالتك..."></textarea>
+    <button (click)="send()">إرسال</button>
+  </div>
+</div>

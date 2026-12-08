@@ -1,0 +1,298 @@
+<div class="profile-container">
+
+  <!-- Progress Steps -->
+  <div class="progress-steps">
+    <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+      <div class="step-number"><span *ngIf="currentStep <= 1">1</span><span *ngIf="currentStep > 1">✓</span></div>
+      <span>Personal Info</span>
+    </div>
+    <div class="step-line" [class.completed]="currentStep > 1"></div>
+    <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+      <div class="step-number"><span *ngIf="currentStep <= 2">2</span><span *ngIf="currentStep > 2">✓</span></div>
+      <span>Photo</span>
+    </div>
+    <div class="step-line" [class.completed]="currentStep > 2"></div>
+    <div class="step" [class.active]="currentStep >= 3" [class.completed]="currentStep > 3">
+      <div class="step-number"><span *ngIf="currentStep <= 3">3</span><span *ngIf="currentStep > 3">✓</span></div>
+      <span>Job Type</span>
+    </div>
+    <div class="step-line" [class.completed]="currentStep > 3"></div>
+    <div class="step" [class.active]="currentStep >= 4" [class.completed]="currentStep > 4">
+      <div class="step-number"><span *ngIf="currentStep <= 4">4</span><span *ngIf="currentStep > 4">✓</span></div>
+      <span>Documents</span>
+    </div>
+    <div class="step-line" [class.completed]="currentStep > 4"></div>
+    <div class="step" [class.active]="currentStep >= 5">
+      <div class="step-number">5</div>
+      <span>About Me</span>
+    </div>
+  </div>
+
+  <!-- Main Card -->
+  <div class="profile-card">
+    <h1 class="main-title">Complete Your Profile</h1>
+    <p class="main-subtitle">Let's get you set up to start working</p>
+
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+      <!-- ═══════════════ STEP 1: Personal Info ═══════════════ -->
+      <div class="form-step" *ngIf="currentStep === 1">
+        <h2>Personal Information</h2>
+        <p class="step-desc">Please fill in your personal details so we can reach you</p>
+
+        <!-- Full Name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="fullName" placeholder="Enter your full name">
+          <mat-icon matPrefix>badge</mat-icon>
+          <mat-error *ngIf="profileForm.get('fullName')?.hasError('required')">Full name is required</mat-error>
+          <mat-error *ngIf="profileForm.get('fullName')?.hasError('minlength')">Minimum 3 characters</mat-error>
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="example@email.com">
+          <mat-icon matPrefix>email</mat-icon>
+          <mat-error *ngIf="profileForm.get('email')?.hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="profileForm.get('email')?.hasError('email')">Please enter a valid email</mat-error>
+        </mat-form-field>
+
+        <!-- Phone Number -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phone Number</mat-label>
+          <input matInput formControlName="phoneNumber" placeholder="e.g. 01012345678">
+          <mat-icon matPrefix>phone</mat-icon>
+          <mat-error *ngIf="profileForm.get('phoneNumber')?.hasError('required')">Phone number is required</mat-error>
+          <mat-error *ngIf="profileForm.get('phoneNumber')?.hasError('pattern')">Enter a valid phone number</mat-error>
+        </mat-form-field>
+
+        <!-- Gender & Date of Birth in one row -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Gender</mat-label>
+            <mat-select formControlName="gender">
+              <mat-option value="Male">Male</mat-option>
+              <mat-option value="Female">Female</mat-option>
+            </mat-select>
+            <mat-icon matPrefix>wc</mat-icon>
+            <mat-error *ngIf="profileForm.get('gender')?.hasError('required')">Gender is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Date of Birth</mat-label>
+            <input matInput type="date" formControlName="dateOfBirth">
+            <mat-icon matPrefix>cake</mat-icon>
+            <mat-error *ngIf="profileForm.get('dateOfBirth')?.hasError('required')">Date of birth is required</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Governorate -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Governorate</mat-label>
+          <mat-select formControlName="governorate">
+            <mat-option *ngFor="let gov of egyptGovernorates" [value]="gov">{{ gov }}</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>location_city</mat-icon>
+          <mat-error *ngIf="profileForm.get('governorate')?.hasError('required')">Please select your governorate</mat-error>
+        </mat-form-field>
+
+        <!-- Postal Code & House Number in one row -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Postal Code</mat-label>
+            <input matInput formControlName="postalCode" placeholder="e.g. 11511" maxlength="5">
+            <mat-icon matPrefix>markunread_mailbox</mat-icon>
+            <mat-error *ngIf="profileForm.get('postalCode')?.hasError('required')">Postal code is required</mat-error>
+            <mat-error *ngIf="profileForm.get('postalCode')?.hasError('pattern')">Must be 5 digits</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>House / Building Number</mat-label>
+            <input matInput formControlName="houseNumber" placeholder="e.g. 42B">
+            <mat-icon matPrefix>home</mat-icon>
+            <mat-error *ngIf="profileForm.get('houseNumber')?.hasError('required')">House number is required</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- ═══════════════ STEP 2: Profile Photo ═══════════════ -->
+      <div class="form-step" *ngIf="currentStep === 2">
+        <h2>Upload Your Photo</h2>
+        <p class="step-desc">Add a professional photo so clients can recognize you</p>
+
+        <div class="photo-upload-section">
+          <div class="photo-preview" (click)="fileInput.click()">
+            <img [src]="photoPreview" *ngIf="photoPreview" alt="Profile">
+            <div class="upload-placeholder" *ngIf="!photoPreview">
+              <mat-icon>add_a_photo</mat-icon>
+              <span>Click to upload photo</span>
+            </div>
+          </div>
+          <input #fileInput type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden>
+          <div class="upload-info">
+            <mat-icon>info</mat-icon>
+            <span>JPG, PNG or GIF. Max size 5MB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════ STEP 3: Job Type ═══════════════ -->
+      <div class="form-step" *ngIf="currentStep === 3">
+        <h2>Professional Information</h2>
+        <p class="step-desc">Select your specialization and add your professional links</p>
+
+        <div class="job-types">
+          <label class="job-type-card"
+                 *ngFor="let job of jobTypes"
+                 [class.selected]="isJobSelected(job.value)">
+            <input type="checkbox"
+                   [value]="job.value"
+                   (change)="onJobTypeChange($event)"
+                   [checked]="isJobSelected(job.value)">
+            <div class="job-icon"><mat-icon>{{ job.icon }}</mat-icon></div>
+            <span class="job-title">{{ job.label }}</span>
+          </label>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>LinkedIn Profile (Optional)</mat-label>
+          <input matInput formControlName="linkedinUrl" placeholder="https://linkedin.com/in/yourprofile">
+          <mat-icon matPrefix>link</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Portfolio / Website (Optional)</mat-label>
+          <input matInput formControlName="portfolioUrl" placeholder="https://yourwebsite.com">
+          <mat-icon matPrefix>language</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <!-- ═══════════════ STEP 4: Documents ═══════════════ -->
+      <div class="form-step" *ngIf="currentStep === 4">
+        <h2>Upload Documents</h2>
+        <p class="step-desc">Upload your CV and any relevant certificates</p>
+
+        <!-- CV -->
+        <div class="file-upload-card">
+          <div class="file-header">
+            <mat-icon>description</mat-icon>
+            <span>Curriculum Vitae (CV)</span>
+            <span class="required">Required</span>
+          </div>
+          <div class="file-upload-area" (click)="cvInput.click()">
+            <mat-icon *ngIf="!cvFile">cloud_upload</mat-icon>
+            <mat-icon *ngIf="cvFile" class="success">check_circle</mat-icon>
+            <span *ngIf="!cvFile">Click to upload your CV</span>
+            <span *ngIf="cvFile" class="file-name">{{ cvFile.name }}</span>
+          </div>
+          <input #cvInput type="file" accept=".pdf,.doc,.docx" (change)="onCvSelected($event)" hidden>
+          <small>PDF, DOC or DOCX. Max 10MB</small>
+        </div>
+
+        <!-- Certificates -->
+        <div class="file-upload-card">
+          <div class="file-header">
+            <mat-icon>workspace_premium</mat-icon>
+            <span>Certificates (Optional)</span>
+          </div>
+          <div class="file-upload-area" (click)="certInput.click()">
+            <mat-icon *ngIf="certificates.length === 0">cloud_upload</mat-icon>
+            <mat-icon *ngIf="certificates.length > 0" class="success">check_circle</mat-icon>
+            <span *ngIf="certificates.length === 0">Click to upload certificates</span>
+            <span *ngIf="certificates.length > 0">{{ certificates.length }} file(s) uploaded</span>
+          </div>
+          <input #certInput type="file" accept=".pdf,.jpg,.jpeg,.png" multiple (change)="onCertificatesSelected($event)" hidden>
+          <small>PDF, JPG or PNG. Max 5MB each</small>
+          <div class="uploaded-files" *ngIf="certificates.length > 0">
+            <div class="file-item" *ngFor="let file of certificates; let i = index">
+              <mat-icon>insert_drive_file</mat-icon>
+              <span>{{ file.name }}</span>
+              <button type="button" mat-icon-button (click)="removeCertificate(i)">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════ STEP 5: About Me ═══════════════ -->
+      <div class="form-step" *ngIf="currentStep === 5">
+        <h2>About You</h2>
+        <p class="step-desc">Tell clients about yourself and your experience</p>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Years of Experience</mat-label>
+          <mat-select formControlName="yearsOfExperience">
+            <mat-option value="0-1">Less than 1 year</mat-option>
+            <mat-option value="1-3">1–3 years</mat-option>
+            <mat-option value="3-5">3–5 years</mat-option>
+            <mat-option value="5-10">5–10 years</mat-option>
+            <mat-option value="10+">More than 10 years</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>schedule</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>About Me</mat-label>
+          <textarea matInput formControlName="aboutMe" rows="5"
+            placeholder="Tell clients about yourself, your skills, and what makes you unique..."></textarea>
+          <mat-hint align="end">{{ profileForm.get('aboutMe')?.value?.length || 0 }} / 500</mat-hint>
+          <mat-error *ngIf="profileForm.get('aboutMe')?.hasError('required')">Please tell us about yourself</mat-error>
+          <mat-error *ngIf="profileForm.get('aboutMe')?.hasError('minlength')">Please write at least 50 characters</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Key Skills & Specializations</mat-label>
+          <textarea matInput formControlName="skills" rows="3"
+            placeholder="e.g., Patient care, First aid, Medication management..."></textarea>
+          <mat-hint>Separate skills with commas</mat-hint>
+        </mat-form-field>
+
+        <div class="availability-section">
+          <label class="section-label">Availability</label>
+          <div class="availability-options">
+            <mat-checkbox formControlName="availableWeekdays">Weekdays</mat-checkbox>
+            <mat-checkbox formControlName="availableWeekends">Weekends</mat-checkbox>
+            <mat-checkbox formControlName="availableNightShift">Night Shifts</mat-checkbox>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="button-group">
+        <button type="button" mat-stroked-button class="btn-back"
+                (click)="previousStep()" *ngIf="currentStep > 1">
+          <mat-icon>arrow_back</mat-icon> Back
+        </button>
+
+        <button type="button" mat-raised-button class="btn-next"
+                (click)="nextStep()" *ngIf="currentStep < 5"
+                [disabled]="!isStepValid()">
+          Next <mat-icon>arrow_forward</mat-icon>
+        </button>
+
+        <button type="button" mat-stroked-button class="btn-back"
+                (click)="previousStep()" *ngIf="currentStep > 1">
+          <mat-icon>arrow_back</mat-icon> Back
+        </button>
+
+        <button type="button" mat-raised-button class="btn-next"
+                (click)="nextStep()" *ngIf="currentStep < 5"
+                [disabled]="!isStepValid()">
+          Next <mat-icon>arrow_forward</mat-icon>
+        </button>
+
+        <button type="submit" mat-raised-button class="btn-submit"
+                *ngIf="currentStep === 5" [disabled]="!isStepValid() || isLoading">
+          <span *ngIf="!isLoading && !saveSuccess">Complete Profile <mat-icon>check</mat-icon></span>
+          <span *ngIf="isLoading">Saving...</span>
+          <span *ngIf="saveSuccess">Saved ✓</span>
+        </button>
+      </div>
+
+      <div class="api-error" *ngIf="saveError">{{ saveError }}</div>
+
+    </form>
+  </div>
+</div>

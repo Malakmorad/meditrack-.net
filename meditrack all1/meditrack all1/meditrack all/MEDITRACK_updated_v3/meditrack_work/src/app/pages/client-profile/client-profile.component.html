@@ -1,0 +1,72 @@
+<div class="cp-page">
+
+  <!-- ═══ PROFILE CARD ═══ -->
+  <div class="cp-card">
+    <div class="cp-banner"></div>
+    <div class="cp-avatar-wrap">
+      <div class="cp-avatar">{{ initials }}</div>
+    </div>
+    <div class="cp-info">
+      <h2 class="cp-name">{{ profile?.fullName }}</h2>
+      <p class="cp-username">&#64;{{ profile?.username }}</p>
+      <button class="btn-edit" (click)="goEdit()">
+        <mat-icon>edit</mat-icon> Edit Profile
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ STATS ═══ -->
+  <div class="cp-stats">
+    <div class="stat-card">
+      <mat-icon>bookmark_added</mat-icon>
+      <span class="stat-num">{{ totalBookings }}</span>
+      <span class="stat-label">Total Bookings</span>
+    </div>
+    <div class="stat-card pending">
+      <mat-icon>hourglass_empty</mat-icon>
+      <span class="stat-num">{{ pendingBookings }}</span>
+      <span class="stat-label">Pending</span>
+    </div>
+    <div class="stat-card accepted">
+      <mat-icon>check_circle</mat-icon>
+      <span class="stat-num">{{ acceptedBookings }}</span>
+      <span class="stat-label">Accepted</span>
+    </div>
+  </div>
+
+  <!-- ═══ DETAILS ═══ -->
+  <div class="cp-details" *ngIf="profile">
+    <h4 class="details-title">Personal Information</h4>
+    <div class="details-grid">
+      <div class="detail-item">
+        <mat-icon>email</mat-icon>
+        <div>
+          <span class="detail-label">Email</span>
+          <span class="detail-value">{{ profile.email }}</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <mat-icon>phone</mat-icon>
+        <div>
+          <span class="detail-label">Phone</span>
+          <span class="detail-value">{{ profile.phone }}</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <mat-icon>wc</mat-icon>
+        <div>
+          <span class="detail-label">Gender</span>
+          <span class="detail-value">{{ profile.gender }}</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <mat-icon>cake</mat-icon>
+        <div>
+          <span class="detail-label">Date of Birth</span>
+          <span class="detail-value">{{ profile.dob }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

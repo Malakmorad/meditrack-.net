@@ -1,0 +1,99 @@
+{
+    "intents": [
+      {
+        "name": "greeting",
+        "examples": ["Hello", "Hi", "Hey", "Good morning", "Good evening"],
+        "responses": ["Hello! How can I assist you today?", "Hi there! How can I help?"]
+      },
+      {
+        "name": "goodbye",
+        "examples": ["Bye", "Goodbye", "See you later", "Thanks, bye"],
+        "responses": ["Goodbye! Have a great day!", "See you later! Feel free to ask if you need anything else."]
+      },
+      {
+        "name": "thanks",
+        "examples": ["Thanks", "Thank you", "I appreciate it"],
+        "responses": ["You're welcome! Happy to help!", "Anytime! Let me know if you need anything else."]
+      },
+      {
+        "name": "order_status",
+        "examples": ["Where is my order?", "Track my order", "Order status", "Has my order shipped?"],
+        "responses": ["Can you please provide your order ID?", "I can check that for you. What's your order number?"]
+      },
+      {
+        "name": "refund_policy",
+        "examples": ["What is your refund policy?", "Can I return an item?", "How do I get a refund?"],
+        "responses": ["You can return items within 30 days. Would you like me to start a return request?", "Our refund policy allows returns within 30 days of purchase."]
+      },
+      {
+        "name": "product_information",
+        "examples": ["Tell me about product X", "Does this item have a warranty?", "What are the features of product Y?"],
+        "responses": ["Can you specify the product name or ID?", "Sure! What product are you interested in?"]
+      },
+      {
+        "name": "technical_support",
+        "examples": ["I'm having trouble logging in", "My app is not working", "I can't reset my password"],
+        "responses": ["I'm sorry to hear that. Can you describe the issue?", "Let's troubleshoot together. What problem are you facing?"]
+      },
+      {
+        "name": "contact_human_agent",
+        "examples": ["I want to talk to a human", "Can I speak to a representative?", "Live agent please"],
+        "responses": ["I'll connect you to a live agent now.", "Please hold while I transfer you to a support agent."]
+      },
+      {
+        "name": "shipping_info",
+        "examples": ["How long does shipping take?", "When will my order arrive?", "What are your shipping options?"],
+        "responses": ["Standard shipping takes 3-5 business days. Would you like express shipping?", "Your order will arrive based on the shipping option chosen at checkout."]
+      },
+      {
+        "name": "cancellation",
+        "examples": ["Can I cancel my order?", "I want to cancel my purchase", "How do I cancel my order?"],
+        "responses": ["You can cancel your order within 24 hours. Would you like me to process the cancellation?", "Order cancellations are allowed before shipping. Do you want me to check the status?"]
+      },
+      {
+        "name": "payment_issues",
+        "examples": ["My payment didn't go through", "Why was my card declined?", "I was charged incorrectly"],
+        "responses": ["I'm sorry to hear that. Let me check your transaction details.", "Can you provide the last four digits of your card for verification?"]
+      },
+      {
+        "name": "account_recovery",
+        "examples": ["I forgot my password", "How do I reset my password?", "My account is locked"],
+        "responses": ["You can reset your password via the 'Forgot Password' link. Do you need help with that?", "Let me guide you through the password recovery process."]
+      },
+      {
+        "name": "discounts_and_offers",
+        "examples": ["Are there any discounts?", "What promotions are available?", "Do you have any coupons?"],
+        "responses": ["We have a 10% discount for first-time customers! Would you like a promo code?", "Check our promotions page for the latest deals!"]
+      },
+      {
+        "name": "subscription_help",
+        "examples": ["How do I subscribe?", "Cancel my subscription", "Upgrade my subscription"],
+        "responses": ["You can manage your subscription in your account settings. Would you like me to guide you?", "Do you want to cancel, upgrade, or pause your subscription?"]
+      },
+      {
+        "name": "loyalty_program",
+        "examples": ["How does the loyalty program work?", "What are my reward points?", "How can I redeem points?"],
+        "responses": ["Our loyalty program lets you earn points for every purchase! Would you like to check your balance?", "You can redeem points for discounts at checkout!"]
+      },
+      {
+        "name": "store_locator",
+        "examples": ["Where is your nearest store?", "Find a store near me", "Store locations"],
+        "responses": ["Can you share your location or city name?", "You can find our stores using the store locator on our website."]
+      },
+      {
+        "name": "complaint",
+        "examples": ["I want to file a complaint", "I had a bad experience", "I'm not happy with the service"],
+        "responses": ["I'm sorry to hear that. Could you describe your issue so we can improve?", "Your feedback is important. I'll escalate this to our support team."]
+      },
+      {
+        "name": "change_address",
+        "examples": ["Can I change my delivery address?", "Update my shipping address", "I entered the wrong address"],
+        "responses": ["If your order hasn't shipped yet, we can update your address. Would you like to check?", "Let me verify your order status before changing the address."]
+      },
+      {
+        "name": "billing_questions",
+        "examples": ["Can I get an invoice?", "I need a billing statement", "Where can I find my payment receipt?"],
+        "responses": ["You can download your invoice from your account. Would you like me to guide you?", "I can send a copy of your receipt to your email. Please confirm your email address."]
+      }
+    ]
+  }

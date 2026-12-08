@@ -1,0 +1,180 @@
+<div class="reservations-page">
+  <div class="page-header">
+    <h2 class="page-title">
+      <mat-icon>calendar_month</mat-icon>
+      My Reservations
+    </h2>
+    <p class="page-sub">Manage your bookings and set your available times</p>
+  </div>
+
+  <div class="calendar-layout">
+    <!-- ─── Left: Calendar Card ─── -->
+    <div class="calendar-card">
+
+      <!-- Month Navigation -->
+      <div class="cal-header">
+        <button class="nav-btn" (click)="prevMonth()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <div class="month-info">
+          <span class="month-label">{{ monthNames[currentMonth] }}</span>
+          <span class="year-label">{{ currentYear }}</span>
+        </div>
+        <button class="nav-btn" (click)="nextMonth()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot booked-dot"></span> Booked</div>
+        <div class="legend-item"><span class="legend-dot avail-dot"></span> Available</div>
+        <div class="legend-item"><span class="legend-dot sel-dot"></span> Selected</div>
+        <div class="legend-item"><span class="legend-dot today-dot"></span> Today</div>
+      </div>
+
+      <!-- Day Headers -->
+      <div class="day-labels">
+        <span *ngFor="let d of dayNames">{{ d }}</span>
+      </div>
+
+      <!-- Day Grid -->
+      <div class="day-grid">
+        <div
+          *ngFor="let cell of calendarCells"
+          class="day-cell"
+          [class.empty]="cell.empty"
+          [class.today]="cell.isToday"
+          [class.has-booking]="cell.hasBooking"
+          [class.is-available]="availableDays.includes(cell.day) && !cell.empty && !cell.hasBooking"
+          [class.selected]="cell.day === selectedDay && !cell.empty"
+          (click)="!cell.empty && selectDay(cell.day)">
+          <span class="day-num">{{ cell.empty ? '' : cell.day }}</span>
+          <span class="booking-dot" *ngIf="cell.hasBooking"></span>
+        </div>
+      </div>
+
+      <!-- Available Weekdays Setter -->
+      <div class="avail-settings">
+        <div class="avail-title">
+          <mat-icon>tune</mat-icon>
+          Set your available days
+        </div>
+        <div class="day-toggles">
+          <button
+            *ngFor="let d of weekDayNames"
+            class="day-toggle"
+            [class.on]="availableWeekdays.includes(d)"
+            (click)="toggleWeekday(d)">
+            {{ d }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Available Hours Range (global) -->
+      <div class="global-hours">
+        <div class="avail-title">
+          <mat-icon>schedule</mat-icon>
+          Working hours
+        </div>
+        <div class="time-selects">
+          <div class="time-select-wrap">
+            <label>From</label>
+            <select [(ngModel)]="dayStartHour" (change)="updateAvailHours()">
+              <option *ngFor="let h of allHours" [value]="h">{{ h }}</option>
+            </select>
+          </div>
+          <span class="time-divider">—</span>
+          <div class="time-select-wrap">
+            <label>To</label>
+            <select [(ngModel)]="dayEndHour" (change)="updateAvailHours()">
+              <option *ngFor="let h of allHours" [value]="h">{{ h }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Right: Day Detail Panel ─── -->
+    <div class="detail-col">
+
+      <!-- When a day is selected -->
+      <ng-container *ngIf="selectedDay">
+
+        <!-- Bookings Summary Card -->
+        <div class="detail-card bookings-card">
+          <div class="detail-card-header">
+            <mat-icon>event</mat-icon>
+            <span>{{ monthNames[currentMonth] }} {{ selectedDay }}</span>
+          </div>
+
+          <div class="day-summary">
+            <div class="summary-stat">
+              <span class="stat-num">{{ dayBookings.length }}</span>
+              <span class="stat-label">Bookings</span>
+            </div>
+            <div class="summary-stat">
+              <span class="stat-num">{{ countFreeSlots() }}</span>
+              <span class="stat-label">Free slots</span>
+            </div>
+            <div class="summary-stat">
+              <span class="stat-num avail-color" *ngIf="availableDays.includes(selectedDay)">On</span>
+              <span class="stat-num unavail-color" *ngIf="!availableDays.includes(selectedDay)">Off</span>
+              <span class="stat-label">Status</span>
+            </div>
+          </div>
+
+          <!-- Booking cards -->
+          <div *ngIf="dayBookings.length > 0">
+            <div class="booking-item" *ngFor="let b of dayBookings">
+              <div class="booking-avatar">{{ b.clientName[0] }}</div>
+              <div class="booking-info">
+                <div class="booking-client">{{ b.clientName }}</div>
+                <div class="booking-meta">
+                  <mat-icon>schedule</mat-icon>{{ b.hours }}h
+                  <mat-icon>location_on</mat-icon>{{ b.location }}
+                </div>
+              </div>
+              <span class="booked-chip">Booked</span>
+            </div>
+          </div>
+
+          <div class="no-bookings" *ngIf="dayBookings.length === 0">
+            <mat-icon>event_available</mat-icon>
+            <span>No bookings this day</span>
+          </div>
+        </div>
+
+        <!-- Hours Grid Card -->
+        <div class="detail-card hours-card">
+          <div class="detail-card-header">
+            <mat-icon>access_time</mat-icon>
+            <span>Time Slots</span>
+          </div>
+          <div class="slots-grid">
+            <div
+              class="slot"
+              *ngFor="let slot of daySlots"
+              [class.slot-booked]="slot.booked"
+              [class.slot-available]="slot.available && !slot.booked"
+              [class.slot-off]="!slot.available && !slot.booked">
+              <span class="slot-time">{{ slot.time }}</span>
+              <span class="slot-status">{{ slot.booked ? '🔴 Booked' : slot.available ? '🟢 Free' : '⚪ Off' }}</span>
+            </div>
+          </div>
+        </div>
+
+      </ng-container>
+
+      <!-- Placeholder when nothing selected -->
+      <div class="placeholder-panel" *ngIf="!selectedDay">
+        <div class="placeholder-icon">
+          <mat-icon>touch_app</mat-icon>
+        </div>
+        <p class="placeholder-title">Pick a day</p>
+        <p class="placeholder-sub">Click any date on the calendar to see your schedule and manage available hours</p>
+      </div>
+
+    </div>
+  </div>
+</div>

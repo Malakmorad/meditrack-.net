@@ -1,0 +1,72 @@
+.hero-section {
+  height: 100vh; /* يغطي كامل ارتفاع الشاشة */
+  display: flex;
+  justify-content: center; /* أفقي */
+  align-items: center;     /* رأسي */
+  text-align: center;
+  color: #333; /* لون النص يكون واضح على الخلفية الفاتحة */
+  background-color: #f8f9fa; /* أبيض مطفي */
+  position: relative;
+}
+
+/* لو عايزة تعمل تأثير مطفي شويه مع gradient */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.9); /* أبيض شفاف 90% */
+  z-index: 1;
+}
+
+/* محتوى الهيرو فوق overlay */
+.hero-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  animation: fadeInDown 1s ease forwards;
+}
+
+.hero-title .text-gradient {
+  background: linear-gradient(90deg, #ff8a00, #e52e71);
+  
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  margin-top: 1rem;
+  color: #f0f0f0;
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+.btn-hero {
+  background: #ff8a00;
+  border: none;
+  color: white;
+  padding: 0.8rem 2rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-hero:hover {
+  background: #e52e71;
+  transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  0% { opacity: 0; transform: translateY(-50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,57 @@
+.register-page { max-width: 560px; }
+
+.page-header { margin-bottom: 28px; }
+.page-title { font-size: 26px; font-weight: 800; color: #1a1a2e; margin: 0 0 4px; }
+.page-sub { font-size: 14px; color: #888; margin: 0; }
+
+.form-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+
+.success-msg {
+  background: #d1fae5; color: #065f46;
+  padding: 12px 16px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; margin-bottom: 20px;
+}
+
+.error-msg {
+  background: #fee2e2; color: #b91c1c;
+  padding: 12px 16px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; margin-bottom: 20px;
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 700;
+  color: #444; margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%; padding: 12px 16px;
+  border: 2px solid #e5e7eb; border-radius: 12px;
+  font-size: 14px; color: #333; outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+.form-input:focus { border-color: #1a1a2e; }
+
+.input-wrap { position: relative; }
+.input-wrap .form-input { padding-right: 44px; }
+.eye-btn {
+  position: absolute; right: 14px; top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer; font-size: 16px;
+}
+
+.btn-submit {
+  width: 100%; padding: 14px;
+  border-radius: 14px; border: none;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #fff; font-size: 15px; font-weight: 700;
+  cursor: pointer; margin-top: 8px;
+  transition: opacity 0.2s;
+}
+.btn-submit:hover { opacity: 0.85; }

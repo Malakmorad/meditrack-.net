@@ -1,0 +1,19 @@
+<section id="about-section" class="about-section d-flex flex-column justify-content-center text-center">
+  <div class="container">
+    <h2 class="about-title mb-4">About <span class="highlight">MEDITRACK</span></h2>
+    <p class="about-subtitle mb-5">
+      MEDITRACK is your ultimate platform for home care services.
+      We connect families with trusted caregivers for children, elderly, and patients, making home care simple,
+      reliable, and professional.
+    </p>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4" *ngFor="let item of aboutItems">
+        <div class="about-card">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,348 @@
+<div class="cb-page">
+
+  <!-- ═══════════════ PAGE HEADER ═══════════════ -->
+  <div class="cb-header">
+    <div class="cb-header-left">
+      <h2 class="cb-title">
+        <mat-icon>bookmark_added</mat-icon>
+        My Bookings
+      </h2>
+      <p class="cb-sub">Track all bookings for your family members</p>
+    </div>
+    <button class="btn-new-booking" (click)="showBookingModal = true; modalStep = 1; selectedEmployee = null">
+      <mat-icon>add</mat-icon> New Booking
+    </button>
+  </div>
+
+  <!-- ═══════════════ DEPENDENTS STRIP ═══════════════ -->
+  <div class="dep-section">
+    <div class="dep-section-header">
+      <span class="dep-section-title">
+        <mat-icon>group</mat-icon> Family Members
+      </span>
+      <button class="btn-add-dep" (click)="openDependentModal()">
+        <mat-icon>person_add</mat-icon> Add Member
+      </button>
+    </div>
+    <div class="dep-strip">
+      <div class="dep-card" *ngFor="let d of dependents">
+        <div class="dep-avatar" [class.female]="d.gender === 'Female'">
+          {{ d.name[0] }}
+        </div>
+        <div class="dep-info">
+          <span class="dep-name">{{ d.name }}</span>
+          <span class="dep-rel">{{ d.relation }} · {{ d.age }}y</span>
+        </div>
+        <button class="dep-delete" (click)="deleteDependent(d.id)" title="Remove">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <div class="dep-empty" *ngIf="dependents.length === 0">
+        No family members yet. Add one to start booking.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ TABS ═══════════════ -->
+  <div class="cb-tabs">
+    <button class="cb-tab" [class.active]="activeTab === 'all'" (click)="activeTab = 'all'">
+      All <span class="tab-badge">{{ bookings.length }}</span>
+    </button>
+    <button class="cb-tab" [class.active]="activeTab === 'pending'" (click)="activeTab = 'pending'">
+      <mat-icon class="tab-icon pending-icon">hourglass_empty</mat-icon>
+      Pending <span class="tab-badge pending-badge" *ngIf="pendingCount">{{ pendingCount }}</span>
+    </button>
+    <button class="cb-tab" [class.active]="activeTab === 'accepted'" (click)="activeTab = 'accepted'">
+      <mat-icon class="tab-icon accepted-icon">check_circle</mat-icon>
+      Accepted <span class="tab-badge accepted-badge" *ngIf="acceptedCount">{{ acceptedCount }}</span>
+    </button>
+    <button class="cb-tab" [class.active]="activeTab === 'rejected'" (click)="activeTab = 'rejected'">
+      <mat-icon class="tab-icon rejected-icon">cancel</mat-icon>
+      Rejected <span class="tab-badge rejected-badge" *ngIf="rejectedCount">{{ rejectedCount }}</span>
+    </button>
+  </div>
+
+  <!-- ═══════════════ BOOKINGS LIST ═══════════════ -->
+  <div class="cb-list">
+    <div class="empty-state" *ngIf="filteredBookings.length === 0">
+      <mat-icon>event_busy</mat-icon>
+      <p>No bookings here yet</p>
+      <button class="btn-new-booking" (click)="showBookingModal = true; modalStep = 1; selectedEmployee = null">
+        Book Now
+      </button>
+    </div>
+
+    <div class="booking-card" *ngFor="let b of filteredBookings" [class]="'booking-card--' + b.status">
+      <!-- Status ribbon -->
+      <div class="bk-ribbon" [class]="'ribbon--' + b.status">
+        <mat-icon>{{ statusIcon(b.status) }}</mat-icon>
+        {{ b.status | titlecase }}
+      </div>
+
+      <div class="bk-body">
+        <!-- Employee info -->
+        <div class="bk-employee">
+          <img [src]="b.employeeImage" [alt]="b.employeeName" class="bk-emp-img">
+          <div>
+            <div class="bk-emp-name">{{ b.employeeName }}</div>
+            <div class="bk-emp-spec">{{ b.employeeSpecialty }}</div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="bk-divider"></div>
+
+        <!-- Details grid -->
+        <div class="bk-details">
+          <div class="bk-detail-item">
+            <mat-icon>person_pin</mat-icon>
+            <div>
+              <span class="bk-detail-label">For</span>
+              <span class="bk-detail-value">{{ b.dependentName }}</span>
+            </div>
+          </div>
+          <div class="bk-detail-item">
+            <mat-icon>event</mat-icon>
+            <div>
+              <span class="bk-detail-label">Date</span>
+              <span class="bk-detail-value">{{ b.date }}</span>
+            </div>
+          </div>
+          <div class="bk-detail-item">
+            <mat-icon>access_time</mat-icon>
+            <div>
+              <span class="bk-detail-label">Time</span>
+              <span class="bk-detail-value">{{ b.time }}</span>
+            </div>
+          </div>
+          <div class="bk-detail-item">
+            <mat-icon>timer</mat-icon>
+            <div>
+              <span class="bk-detail-label">Duration</span>
+              <span class="bk-detail-value">{{ b.hours }} hr{{ b.hours > 1 ? 's' : '' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price footer -->
+        <div class="bk-footer">
+          <span class="bk-total-label">Total</span>
+          <span class="bk-total-price">{{ b.hours * b.pricePerHour }} EGP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     BOOKING MODAL
+══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="showBookingModal" (click)="closeBookingModal()"></div>
+<div class="modal-sheet" *ngIf="showBookingModal">
+
+  <!-- STEP 0: choose employee (when opened from "New Booking" btn) -->
+  <ng-container *ngIf="!selectedEmployee">
+    <div class="modal-header">
+      <h3 class="modal-title"><mat-icon>search</mat-icon> Choose a Specialist</h3>
+      <button class="modal-close" (click)="closeBookingModal()"><mat-icon>close</mat-icon></button>
+    </div>
+    <div class="modal-body">
+      <div class="emp-picker">
+        <div class="emp-pick-card" *ngFor="let emp of allEmployees" (click)="openBookingModal(emp)">
+          <img [src]="emp.image" [alt]="emp.name" class="emp-pick-img">
+          <div class="emp-pick-info">
+            <span class="emp-pick-name">{{ emp.name }}</span>
+            <span class="emp-pick-spec">{{ emp.specialty }}</span>
+            <span class="emp-pick-price">{{ emp.price }} EGP/hr</span>
+          </div>
+          <mat-icon class="emp-pick-arrow">chevron_right</mat-icon>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- STEP 1: Choose dependent -->
+  <ng-container *ngIf="selectedEmployee && modalStep === 1">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <mat-icon>group</mat-icon>
+        Booking for <span class="modal-emp-name">{{ selectedEmployee.name }}</span>
+      </h3>
+      <button class="modal-close" (click)="closeBookingModal()"><mat-icon>close</mat-icon></button>
+    </div>
+    <p class="modal-step-label">Step 1 of 3 — Who is this booking for?</p>
+    <div class="modal-body">
+      <div class="dep-picker">
+        <div
+          class="dep-pick-card"
+          *ngFor="let d of dependents"
+          [class.selected]="selectedDependent?.id === d.id"
+          (click)="selectedDependent = d">
+          <div class="dep-pick-avatar" [class.female]="d.gender === 'Female'">{{ d.name[0] }}</div>
+          <div class="dep-pick-info">
+            <span class="dep-pick-name">{{ d.name }}</span>
+            <span class="dep-pick-rel">{{ d.relation }} · {{ d.age }}y</span>
+          </div>
+          <mat-icon class="dep-pick-check" *ngIf="selectedDependent?.id === d.id">check_circle</mat-icon>
+        </div>
+        <div class="dep-empty" *ngIf="dependents.length === 0">
+          Please add a family member first.
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-next" [disabled]="!selectedDependent" (click)="nextStep()">
+        Next <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </ng-container>
+
+  <!-- STEP 2: Choose slot + hours -->
+  <ng-container *ngIf="selectedEmployee && modalStep === 2">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <mat-icon>calendar_today</mat-icon> Pick a Time Slot
+      </h3>
+      <button class="modal-close" (click)="closeBookingModal()"><mat-icon>close</mat-icon></button>
+    </div>
+    <p class="modal-step-label">Step 2 of 3 — Choose date, time & duration</p>
+    <div class="modal-body">
+
+      <!-- Slot dropdown -->
+      <div class="form-group">
+        <label class="form-label"><mat-icon>schedule</mat-icon> Available Slots</label>
+        <select class="form-select-custom" [(ngModel)]="selectedSlot">
+          <option [ngValue]="null" disabled>— Select a slot —</option>
+          <option *ngFor="let s of availableSlots" [ngValue]="s">{{ s.label }}</option>
+        </select>
+        <p class="no-slots-msg" *ngIf="availableSlots.length === 0">
+          No available slots for this specialist right now.
+        </p>
+      </div>
+
+      <!-- Session hours -->
+      <div class="form-group">
+        <label class="form-label"><mat-icon>timer</mat-icon> Session Duration</label>
+        <div class="hours-picker">
+          <button class="hours-btn" (click)="sessionHours = sessionHours > 1 ? sessionHours - 1 : 1">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span class="hours-value">{{ sessionHours }} hr{{ sessionHours > 1 ? 's' : '' }}</span>
+          <button class="hours-btn" (click)="sessionHours = sessionHours < 8 ? sessionHours + 1 : 8">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+        <p class="price-preview">
+          Estimated cost: <strong>{{ totalPrice() }} EGP</strong>
+          ({{ sessionHours }} × {{ selectedEmployee.price }} EGP/hr)
+        </p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-back" (click)="modalStep = 1">
+        <mat-icon>arrow_back</mat-icon> Back
+      </button>
+      <button class="btn-modal-next" [disabled]="!selectedSlot" (click)="nextStep()">
+        Next <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </ng-container>
+
+  <!-- STEP 3: Confirm -->
+  <ng-container *ngIf="selectedEmployee && modalStep === 3">
+    <div class="modal-header">
+      <h3 class="modal-title"><mat-icon>fact_check</mat-icon> Confirm Booking</h3>
+      <button class="modal-close" (click)="closeBookingModal()"><mat-icon>close</mat-icon></button>
+    </div>
+    <p class="modal-step-label">Step 3 of 3 — Review & confirm</p>
+    <div class="modal-body">
+      <div class="confirm-card">
+        <div class="confirm-row">
+          <mat-icon>person</mat-icon>
+          <span class="confirm-label">Specialist</span>
+          <span class="confirm-val">{{ selectedEmployee.name }}</span>
+        </div>
+        <div class="confirm-row">
+          <mat-icon>group</mat-icon>
+          <span class="confirm-label">For</span>
+          <span class="confirm-val">{{ selectedDependent?.name }} ({{ selectedDependent?.relation }})</span>
+        </div>
+        <div class="confirm-row">
+          <mat-icon>event</mat-icon>
+          <span class="confirm-label">Date</span>
+          <span class="confirm-val">{{ selectedSlot?.date }}</span>
+        </div>
+        <div class="confirm-row">
+          <mat-icon>access_time</mat-icon>
+          <span class="confirm-label">Time</span>
+          <span class="confirm-val">{{ selectedSlot?.time }}</span>
+        </div>
+        <div class="confirm-row">
+          <mat-icon>timer</mat-icon>
+          <span class="confirm-label">Duration</span>
+          <span class="confirm-val">{{ sessionHours }} hr{{ sessionHours > 1 ? 's' : '' }}</span>
+        </div>
+        <div class="confirm-row total-row">
+          <mat-icon>payments</mat-icon>
+          <span class="confirm-label">Total</span>
+          <span class="confirm-val confirm-total">{{ totalPrice() }} EGP</span>
+        </div>
+      </div>
+      <div class="pending-notice">
+        <mat-icon>info</mat-icon>
+        Your booking will be <strong>Pending</strong> until the specialist accepts it.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-back" (click)="modalStep = 2">
+        <mat-icon>arrow_back</mat-icon> Back
+      </button>
+      <button class="btn-modal-confirm" (click)="confirmBooking()">
+        <mat-icon>check</mat-icon> Confirm Booking
+      </button>
+    </div>
+  </ng-container>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     ADD DEPENDENT MODAL
+══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="showDependentModal" (click)="showDependentModal = false"></div>
+<div class="modal-sheet modal-sheet--sm" *ngIf="showDependentModal">
+  <div class="modal-header">
+    <h3 class="modal-title"><mat-icon>person_add</mat-icon> Add Family Member</h3>
+    <button class="modal-close" (click)="showDependentModal = false"><mat-icon>close</mat-icon></button>
+  </div>
+  <div class="modal-body">
+    <div class="form-group">
+      <label class="form-label">Name</label>
+      <input type="text" class="form-input" [(ngModel)]="newDep.name" placeholder="e.g. Mama Hoda">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Relation</label>
+      <input type="text" class="form-input" [(ngModel)]="newDep.relation" placeholder="e.g. Mother, Brother, Grandmother">
+    </div>
+    <div class="form-row">
+      <div class="form-group form-group--half">
+        <label class="form-label">Age</label>
+        <input type="number" class="form-input" [(ngModel)]="newDep.age" min="1" max="120" placeholder="Age">
+      </div>
+      <div class="form-group form-group--half">
+        <label class="form-label">Gender</label>
+        <select class="form-select-custom" [(ngModel)]="newDep.gender">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn-modal-confirm" (click)="saveDependent()" [disabled]="!newDep.name || !newDep.relation || !newDep.age">
+      <mat-icon>save</mat-icon> Save Member
+    </button>
+  </div>
+</div>

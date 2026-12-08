@@ -1,0 +1,48 @@
+.about-section {
+  min-height: 100vh; /* يغطي الشاشة كاملة */
+  background-color: #f8f9fa; /* أبيض مطفي */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 0;
+  position: relative;
+}
+
+.about-title {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.highlight {
+  color: #ff8a00;
+}
+
+.about-subtitle {
+  font-size: 1.3rem;
+  color: #555;
+  max-width: 800px;
+  margin: 0 auto 3rem auto;
+}
+
+.about-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+}
+
+.about-card h3 {
+  color: #e52e71;
+  margin-bottom: 1rem;
+}
+
+.about-card p {
+  color: #555;
+  font-size: 1rem;
+}

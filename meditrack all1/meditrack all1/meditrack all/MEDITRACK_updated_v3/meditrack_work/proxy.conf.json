@@ -1,0 +1,50 @@
+{
+  "/api/Auth": {
+    "target": "http://localhost:5160",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "/api" }
+  },
+  "/api/Employee": {
+    "target": "http://localhost:5160",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "/api" }
+  },
+  "/api/admin": {
+    "target": "http://localhost:5160",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "/api" }
+  },
+  "/api/Services": {
+    "target": "http://localhost:5160",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "/api" }
+  },
+  "/api/Bookings": {
+    "target": "http://localhost:5160",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "/api" }
+  },
+  "/api/Dependents": {
+    "target": "http://localhost:5160",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "/api" }
+  },
+  "/api/face": {
+    "target": "http://localhost:5000",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api/face": "" }
+  },
+  "/api/chat": {
+    "target": "http://127.0.0.1:8010",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "" }
+  }
+}

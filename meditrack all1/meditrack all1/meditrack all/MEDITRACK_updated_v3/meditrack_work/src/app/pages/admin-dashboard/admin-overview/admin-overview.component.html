@@ -1,0 +1,37 @@
+<<div class="overview-page">
+
+    <div class="page-header">
+      <h1 class="page-title">Dashboard Overview</h1>
+      <p class="page-sub">Welcome back, Admin 👋</p>
+    </div>
+  
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card" *ngFor="let stat of stats">
+        <div class="stat-icon" [style.background]="stat.color + '20'">
+          <span>{{ stat.icon }}</span>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+        <div class="stat-bar" [style.background]="stat.color"></div>
+      </div>
+    </div>
+  
+    <!-- Recent Activity -->
+    <div class="section">
+      <h2 class="section-title">Recent Activity</h2>
+      <div class="activity-list">
+        <div class="activity-item" *ngFor="let act of recentActivity">
+          <div class="act-dot" [class]="act.type"></div>
+          <div class="act-content">
+            <p class="act-text">{{ act.text }}</p>
+            <span class="act-time">{{ act.time }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+  

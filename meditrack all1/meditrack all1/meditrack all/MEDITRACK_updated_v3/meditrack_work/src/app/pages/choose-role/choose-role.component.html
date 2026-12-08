@@ -1,0 +1,106 @@
+<div class="choose-role-container">
+  <!-- Animated Background -->
+  <div class="bg-circles">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="title">
+        Hello, <span class="gradient-text">{{ firstName }}</span>! 
+      </h1>
+      <p class="subtitle">Choose your role to continue</p>
+    </div>
+
+    <!-- Role Cards -->
+    <div class="cards-grid">
+      <!-- Client Card -->
+      <div 
+        class="role-card" 
+        [class.selected]="selectedRole === 'Client'"
+        (click)="selectRole('Client')">
+        
+        <div class="selected-badge" *ngIf="selectedRole === 'Client'">
+          Selected ✓
+        </div>
+
+        <div class="icon-container" [class.active]="selectedRole === 'Client'">
+          <mat-icon>person</mat-icon>
+        </div>
+
+        <h3>Client</h3>
+        <p class="description">
+          Access services, book appointments, and manage your requests with ease.
+        </p>
+
+        <ul class="features">
+          <li><span class="dot"></span> Browse services</li>
+          <li><span class="dot"></span> Book appointments</li>
+          <li><span class="dot"></span> Track orders</li>
+        </ul>
+
+        <!-- Client: Register or Login -->
+        <div class="action-buttons" *ngIf="selectedRole === 'Client'">
+          <button mat-raised-button class="action-btn register-btn" (click)="goToRegister($event)">
+            <mat-icon>person_add</mat-icon>
+            Register
+          </button>
+          <button mat-raised-button class="action-btn login-btn" (click)="goToLogin($event)">
+            <mat-icon>login</mat-icon>
+            Login
+          </button>
+        </div>
+
+        <div class="radio-button" *ngIf="selectedRole !== 'Client'">
+          <div class="radio-outer"></div>
+        </div>
+      </div>
+
+      <!-- Employee Card -->
+      <div 
+        class="role-card employee" 
+        [class.selected]="selectedRole === 'Employee'"
+        (click)="selectRole('Employee')">
+        
+        <div class="selected-badge" *ngIf="selectedRole === 'Employee'">
+          Selected ✓
+        </div>
+
+        <div class="icon-container" [class.active]="selectedRole === 'Employee'">
+          <mat-icon>work</mat-icon>
+        </div>
+
+        <h3>Employee</h3>
+        <p class="description">
+          Manage tasks, handle client requests, and grow your business efficiently.
+        </p>
+
+        <ul class="features">
+          <li><span class="dot"></span> Manage clients</li>
+          <li><span class="dot"></span> Handle appointments</li>
+          <li><span class="dot"></span> Track performance</li>
+        </ul>
+
+        <!-- Employee: Register + Login -->
+        <div class="action-buttons" *ngIf="selectedRole === 'Employee'">
+          <button mat-raised-button class="action-btn register-btn" (click)="goToEmployeeRegister($event)">
+            <mat-icon>person_add</mat-icon>
+            Register
+          </button>
+          <button mat-raised-button class="action-btn employee-login-btn" (click)="goToEmployeeLogin($event)">
+            <mat-icon>login</mat-icon>
+            Login
+          </button>
+        </div>
+
+        <div class="radio-button" *ngIf="selectedRole !== 'Employee'">
+          <div class="radio-outer employee"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

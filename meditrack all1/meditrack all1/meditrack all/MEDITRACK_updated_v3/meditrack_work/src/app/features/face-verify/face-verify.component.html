@@ -1,0 +1,19 @@
+<div class="face-verify">
+  <h3>{{ mode === 'enroll' ? 'تسجيل الوجه' : 'تحقق من الوجه لبدء الجلسة' }}</h3>
+  <p class="hint">{{ mode === 'enroll' ? 'التقط صورة واضحة لوجهك لتسجيله في النظام' : 'يجب التحقق من وجهك قبل بدء الجلسة المحجوزة' }}</p>
+
+  <div class="camera-wrap" *ngIf="cameraReady">
+    <video #video autoplay playsinline muted></video>
+    <canvas #canvas hidden></canvas>
+    <img *ngIf="capturedDataUrl" [src]="capturedDataUrl" class="preview" alt="captured" />
+  </div>
+
+  <p class="status" [class.success]="status==='success'" [class.error]="status==='error'">{{ message }}</p>
+
+  <div class="actions">
+    <button (click)="capture()">📸 التقاط صورة</button>
+    <button class="primary" (click)="submit()" [disabled]="!imageBlob || status==='loading'">
+      {{ mode === 'enroll' ? '✅ تسجيل الوجه' : '✅ تحقق وابدأ' }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,141 @@
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h2 class="fw-bold">{{ serviceTitle }} Providers</h2>
+            <p class="text-muted">Find the best professionals for your needs.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Filters Sidebar -->
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3 mb-4 sticky-top" style="top: 80px; z-index: 10;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Filters</h5>
+                    <button class="btn btn-sm btn-outline-secondary"
+                        (click)="filters.selectedGender='All'; filters.minAge=20; filters.maxAge=60; filters.maxPrice=500; filters.selectedLocation='All'; filters.minRating=0; filters.availableOnly=false; applyFilters()">Reset</button>
+                </div>
+
+                <!-- Gender Filter -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Gender</label>
+                    <select class="form-select" [(ngModel)]="filters.selectedGender" (change)="applyFilters()">
+                        <option value="All">All</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <!-- Age Filter -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Age Range: {{filters.minAge}} - {{filters.maxAge}}</label>
+                    <div class="d-flex align-items-center">
+                        <input type="number" class="form-control me-2" [(ngModel)]="filters.minAge"
+                            (change)="applyFilters()" placeholder="Min">
+                        <span>-</span>
+                        <input type="number" class="form-control ms-2" [(ngModel)]="filters.maxAge"
+                            (change)="applyFilters()" placeholder="Max">
+                    </div>
+                </div>
+
+                <!-- Location Filter -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Location</label>
+                    <select class="form-select" [(ngModel)]="filters.selectedLocation" (change)="applyFilters()">
+                        <option value="All">All Locations</option>
+                        <option *ngFor="let loc of locations" [value]="loc">{{loc}}</option>
+                    </select>
+                </div>
+
+                <!-- Price Filter -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Max Price: {{filters.maxPrice}} EGP/hr</label>
+                    <input type="range" class="form-range" min="50" max="1000" step="10" [(ngModel)]="filters.maxPrice"
+                        (change)="applyFilters()">
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Min Rating: {{filters.minRating}} stars</label>
+                    <input type="range" class="form-range" min="0" max="5" step="0.5" [(ngModel)]="filters.minRating"
+                        (change)="applyFilters()">
+                </div>
+
+                <!-- Availability Filter -->
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="availableCheck"
+                        [(ngModel)]="filters.availableOnly" (change)="applyFilters()">
+                    <label class="form-check-label" for="availableCheck">
+                        Available Only
+                    </label>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Providers Grid -->
+        <div class="col-md-9">
+            <!-- Booking Summary Alert -->
+            <div class="alert alert-info d-flex justify-content-between align-items-center"
+                *ngIf="bookingList.length > 0">
+                <span><i class="bi bi-cart-check-fill me-2"></i> {{bookingList.length}} Providers selected for
+                    booking</span>
+                <button class="btn btn-primary btn-sm">Proceed to Checkout</button>
+            </div>
+
+            <div class="row g-4" *ngIf="filteredProviders.length > 0; else noResults">
+                <div class="col-md-6 col-lg-4" *ngFor="let caregiver of filteredProviders">
+                    <div class="card h-100 shadow-sm border-0 provider-card position-relative">
+                        <!-- Availability Badge -->
+                        <div class="position-absolute top-0 end-0 m-3">
+                            <span class="badge" [ngClass]="caregiver.available ? 'bg-success' : 'bg-secondary'">
+                                {{ caregiver.available ? 'Available' : 'Busy' }}
+                            </span>
+                        </div>
+
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <img [src]="caregiver.image" class="rounded-circle img-thumbnail"
+                                    alt="{{caregiver.name}}" style="width: 100px; height: 100px; object-fit: cover;">
+                            </div>
+                            <h5 class="card-title fw-bold mb-1">{{ caregiver.name }}</h5>
+                            <div class="text-primary mb-2 small">
+                                <i class="bi bi-geo-alt-fill"></i> {{ caregiver.location }}
+                            </div>
+                            <p class="text-muted mb-2 small">{{ caregiver.gender }}, {{ caregiver.age }} years</p>
+
+                            <div class="d-flex justify-content-center align-items-center mb-3">
+                                <span class="text-warning me-3"><i class="bi bi-star-fill"></i> {{ caregiver.rating
+                                    }}</span>
+                                <span class="fw-bold text-success">{{ caregiver.price }} EGP/hr</span>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-secondary" (click)="viewProfile(caregiver.id)">
+                                    <i class="bi bi-person-lines-fill"></i> View Profile
+                                </button>
+                                <button class="btn"
+                                    [ngClass]="isInBooking(caregiver.id) ? 'btn-success' : 'btn-outline-primary'"
+                                    (click)="toggleBooking(caregiver.id)">
+                                    <i class="bi"
+                                        [ngClass]="isInBooking(caregiver.id) ? 'bi-check-lg' : 'bi-person-plus'"></i>
+                                    {{ isInBooking(caregiver.id) ? 'Added to Booking' : 'Add to Booking' }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <ng-template #noResults>
+                <div class="col-12 text-center py-5">
+                    <div class="text-muted fs-4 mb-3"><i class="bi bi-search"></i></div>
+                    <p class="text-muted">No providers found matching your criteria.</p>
+                    <button class="btn btn-outline-primary"
+                        (click)="filters.selectedGender='All'; filters.maxPrice=1000; filters.availableOnly=false; applyFilters()">Clear
+                        Filters</button>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+<div class="add-role-page">
+
+    <div class="page-header">
+      <h1 class="page-title">Add / Change Role</h1>
+      <p class="page-sub">Search for a user and assign them a new role</p>
+    </div>
+  
+    <!-- Success Message -->
+    <div class="success-msg" *ngIf="successMsg">✓ {{ successMsg }}</div>
+  
+    <!-- Search -->
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Search by name or email..."
+        [(ngModel)]="searchQuery"
+        class="search-input">
+    </div>
+  
+    <!-- Users List -->
+    <div class="users-list" *ngIf="!selectedUser">
+      <div
+        class="user-row"
+        *ngFor="let user of filteredUsers"
+        (click)="selectUser(user)">
+        <div class="user-avatar">{{ user.name.charAt(0) }}</div>
+        <div class="user-info">
+          <div class="user-name">{{ user.name }}</div>
+          <div class="user-email">{{ user.email }}</div>
+        </div>
+        <span class="role-chip" [class]="user.currentRole.toLowerCase()">{{ user.currentRole }}</span>
+        <span class="select-arrow">›</span>
+      </div>
+  
+      <div class="empty" *ngIf="filteredUsers.length === 0">No users found.</div>
+    </div>
+  
+    <!-- Edit Role Panel -->
+    <div class="edit-panel" *ngIf="selectedUser">
+      <div class="edit-header">
+        <div class="edit-avatar">{{ selectedUser.name.charAt(0) }}</div>
+        <div>
+          <div class="edit-name">{{ selectedUser.name }}</div>
+          <div class="edit-email">{{ selectedUser.email }}</div>
+        </div>
+      </div>
+  
+      <div class="role-options">
+        <p class="role-label">Select new role:</p>
+        <div class="role-cards">
+          <div class="role-option" [class.selected]="selectedRole === 'Client'" (click)="selectedRole = 'Client'">
+            <span class="role-icon">🙋</span>
+            <span>Client</span>
+          </div>
+          <div class="role-option" [class.selected]="selectedRole === 'Employee'" (click)="selectedRole = 'Employee'">
+            <span class="role-icon">👷</span>
+            <span>Employee</span>
+          </div>
+          <div class="role-option" [class.selected]="selectedRole === 'Admin'" (click)="selectedRole = 'Admin'">
+            <span class="role-icon">🔑</span>
+            <span>Admin</span>
+          </div>
+        </div>
+      </div>
+  
+      <div class="edit-actions">
+        <button class="btn-save" (click)="saveRole()" [disabled]="!selectedRole">Save Role</button>
+        <button class="btn-cancel" (click)="cancel()">Cancel</button>
+      </div>
+    </div>
+  
+  </div>
+  

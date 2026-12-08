@@ -1,0 +1,54 @@
+<div class="dashboard-layout">
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-profile">
+      <div class="avatar-circle">
+        <img *ngIf="profilePhoto" [src]="profilePhoto" alt="Profile" class="avatar-img">
+        <span *ngIf="!profilePhoto">{{ initials }}</span>
+      </div>
+      <div class="client-name">{{ clientName }}</div>
+      <div class="client-role">MediTrack Member</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Explore</div>
+
+      <a class="nav-item" [class.active]="activeSection === 'services'" (click)="navigate('services')">
+        <mat-icon>medical_services</mat-icon>
+        <span>Services</span>
+      </a>
+
+      <div class="nav-section-label">My Account</div>
+
+      <a class="nav-item" [class.active]="activeSection === 'bookings'" (click)="navigate('bookings')">
+        <mat-icon>bookmark_added</mat-icon>
+        <span>My Bookings</span>
+        <span class="badge" *ngIf="bookingsBadge > 0">{{ bookingsBadge }}</span>
+      </a>
+
+      <a class="nav-item" [class.active]="activeSection === 'profile'" (click)="navigate('profile')">
+        <mat-icon>person</mat-icon>
+        <span>My Profile</span>
+      </a>
+
+      <a class="nav-item" [class.active]="activeSection === 'edit-profile'" (click)="navigate('edit-profile')">
+        <mat-icon>edit</mat-icon>
+        <span>Edit Profile</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="nav-item logout" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

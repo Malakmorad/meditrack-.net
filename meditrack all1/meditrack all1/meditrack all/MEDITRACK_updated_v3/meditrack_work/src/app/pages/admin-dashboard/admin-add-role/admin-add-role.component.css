@@ -1,0 +1,118 @@
+.add-role-page { max-width: 700px; }
+
+.page-header { margin-bottom: 24px; }
+.page-title { font-size: 26px; font-weight: 800; color: #1a1a2e; margin: 0 0 4px; }
+.page-sub { font-size: 14px; color: #888; margin: 0; }
+
+.success-msg {
+  background: #d1fae5; color: #065f46;
+  padding: 12px 18px; border-radius: 10px;
+  font-size: 14px; font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Search */
+.search-box {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 2px solid #e5e7eb;
+  border-radius: 14px; padding: 10px 16px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s;
+}
+.search-box:focus-within { border-color: #1a1a2e; }
+.search-icon { font-size: 18px; }
+.search-input { border: none; outline: none; flex: 1; font-size: 14px; color: #333; }
+
+/* Users */
+.users-list { display: flex; flex-direction: column; gap: 10px; }
+
+.user-row {
+  background: #fff; border-radius: 14px;
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: all 0.18s;
+}
+.user-row:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); transform: translateY(-1px); }
+
+.user-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a2e, #667eea);
+  color: #fff; font-size: 18px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-info { flex: 1; }
+.user-name { font-size: 14px; font-weight: 700; color: #1a1a2e; }
+.user-email { font-size: 12px; color: #888; }
+
+.role-chip {
+  font-size: 11px; font-weight: 700; padding: 3px 10px;
+  border-radius: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.role-chip.client { background: #dbeafe; color: #1d4ed8; }
+.role-chip.employee { background: #ede9fe; color: #5b21b6; }
+.role-chip.admin { background: #fef3c7; color: #d97706; }
+
+.select-arrow { font-size: 20px; color: #ccc; }
+
+/* Edit Panel */
+.edit-panel {
+  background: #fff; border-radius: 20px;
+  padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.edit-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f0f0f5;
+}
+
+.edit-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a2e, #667eea);
+  color: #fff; font-size: 22px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.edit-name { font-size: 18px; font-weight: 700; color: #1a1a2e; }
+.edit-email { font-size: 13px; color: #888; }
+
+.role-label { font-size: 13px; font-weight: 700; color: #555; margin-bottom: 14px; }
+
+.role-cards { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.role-option {
+  flex: 1; min-width: 100px;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px; padding: 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  cursor: pointer; transition: all 0.18s;
+  font-size: 14px; font-weight: 600; color: #555;
+}
+.role-option:hover { border-color: #1a1a2e; color: #1a1a2e; }
+.role-option.selected { border-color: #1a1a2e; background: #f0f4ff; color: #1a1a2e; }
+.role-icon { font-size: 28px; }
+
+.edit-actions { display: flex; gap: 12px; margin-top: 24px; }
+
+.btn-save {
+  flex: 1; padding: 12px; border-radius: 12px; border: none;
+  background: #1a1a2e; color: #fff;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-save:hover { opacity: 0.85; }
+.btn-save:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-cancel {
+  padding: 12px 24px; border-radius: 12px;
+  border: 2px solid #e5e7eb; background: #fff;
+  font-size: 14px; font-weight: 600; color: #888; cursor: pointer;
+}
+.btn-cancel:hover { border-color: #1a1a2e; color: #1a1a2e; }
+
+.empty { text-align: center; color: #bbb; padding: 40px; font-size: 14px; }

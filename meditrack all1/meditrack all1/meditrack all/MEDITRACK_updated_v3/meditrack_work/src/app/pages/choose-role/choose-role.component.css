@@ -1,0 +1,396 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  
+  .choose-role-container {
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #e0f7ff 0%, #f3e7ff 50%, #ffe7f3 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+  }
+  
+  /* Animated Background Circles */
+  .bg-circles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.2;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  
+  .circle-1 {
+    top: 80px;
+    left: 40px;
+    width: 300px;
+    height: 300px;
+    background: #c084fc;
+  }
+  
+  .circle-2 {
+    bottom: 80px;
+    right: 40px;
+    width: 300px;
+    height: 300px;
+    background: #60a5fa;
+    animation-delay: 0.7s;
+  }
+  
+  .circle-3 {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: #f472b6;
+    animation-delay: 1s;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.2; }
+    50% { transform: scale(1.1); opacity: 0.3; }
+  }
+  
+  /* Main Content */
+  .content {
+    position: relative;
+    z-index: 10;
+    max-width: 1000px;
+    width: 100%;
+  }
+  
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 40px; /* ⭐ قللت من 60 لـ 40 */
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .title {
+    font-size: 2.5rem; /* ⭐ قللت من 3rem لـ 2.5rem */
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 10px;
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, #9333ea 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .subtitle {
+    font-size: 1.125rem; /* ⭐ قللت من 1.25rem */
+    color: #6b7280;
+  }
+  
+  /* Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* ⭐ قللت من 40 لـ 30 */
+    margin-bottom: 30px; /* ⭐ قللت من 40 لـ 30 */
+  }
+  
+  /* Role Card */
+  .role-card {
+    position: relative;
+    background: white;
+    border-radius: 30px;
+    padding: 30px; /* ⭐ قللت من 40 لـ 30 */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  .role-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+  
+  .role-card.selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 4px #9333ea, 0 20px 40px rgba(147, 51, 234, 0.3); /* ⭐ عدلت */
+  }
+  
+  .role-card.employee.selected {
+    box-shadow: 0 0 0 4px #2563eb, 0 20px 40px rgba(37, 99, 235, 0.3); /* ⭐ عدلت */
+  }
+  
+  /* Selected Badge */
+  .selected-badge {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background: linear-gradient(135deg, #9333ea 0%, #2563eb 100%);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4);
+    animation: bounce 1s infinite;
+  }
+  
+  .employee .selected-badge {
+    background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  
+  /* Icon Container */
+  .icon-container {
+    display: inline-flex;
+    padding: 20px; /* ⭐ قللت من 24 لـ 20 */
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ede9fe 0%, #dbeafe 100%);
+    margin-bottom: 20px; /* ⭐ قللت من 24 لـ 20 */
+    transition: all 0.3s ease;
+  }
+  
+  .icon-container mat-icon {
+    font-size: 40px; /* ⭐ قللت من 48 لـ 40 */
+    width: 40px;
+    height: 40px;
+    color: #9333ea;
+    transition: color 0.3s ease;
+  }
+  
+  .icon-container.active {
+    background: linear-gradient(135deg, #9333ea 0%, #2563eb 100%);
+  }
+  
+  .icon-container.active mat-icon {
+    color: white;
+  }
+  
+  .employee .icon-container mat-icon {
+    color: #2563eb;
+  }
+  
+  .employee .icon-container.active {
+    background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  }
+  
+  /* Card Content */
+  .role-card h3 {
+    font-size: 1.75rem; /* ⭐ قللت من 2rem */
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 12px;
+  }
+  
+  .description {
+    color: #6b7280;
+    margin-bottom: 16px; /* ⭐ قللت من 20 لـ 16 */
+    line-height: 1.6;
+    font-size: 0.9rem; /* ⭐ ضفت */
+  }
+  
+  /* Features List */
+  .features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .features li {
+    display: flex;
+    align-items: center;
+    color: #9ca3af;
+    font-size: 0.8rem; /* ⭐ قللت من 0.875rem */
+    margin-bottom: 6px; /* ⭐ قللت من 8 لـ 6 */
+  }
+  
+  .dot {
+    width: 6px;
+    height: 6px;
+    background: #9333ea;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+  
+  .employee .dot {
+    background: #2563eb;
+  }
+  
+  /* Radio Button */
+  .radio-button {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+  }
+  
+  .radio-outer {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  
+  .radio-outer.checked {
+    border-color: #9333ea;
+    background: #9333ea;
+  }
+  
+  .radio-outer.employee.checked {
+    border-color: #2563eb;
+    background: #2563eb;
+  }
+  
+  .radio-inner {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+  }
+  
+  /* Next Button */
+  .button-container {
+    display: flex;
+    justify-content: center;
+    animation: slideUp 0.4s ease-out;
+  }
+  
+  .next-btn {
+    padding: 14px 40px !important; /* ⭐ قللت */
+    border-radius: 16px !important;
+    font-size: 1rem !important; /* ⭐ قللت */
+    font-weight: 600 !important;
+    color: white !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  
+  .next-btn.client-btn {
+    background: linear-gradient(135deg, #9333ea 0%, #2563eb 100%) !important;
+  }
+  
+  .next-btn.employee-btn {
+    background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%) !important;
+  }
+  
+  .next-btn:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3) !important;
+  }
+  
+  .next-btn mat-icon {
+    transition: transform 0.3s ease;
+  }
+  
+  .next-btn:hover mat-icon {
+    transform: translateX(8px);
+  }
+  
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .title {
+      font-size: 1.75rem;
+    }
+    
+    .cards-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    
+    .role-card {
+      padding: 25px;
+    }
+    
+    .header {
+      margin-bottom: 30px;
+    }
+  }
+/* Action Buttons inside cards */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  flex: 1;
+  min-width: 100px;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 10px 16px !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+  color: white !important;
+}
+
+.action-btn:hover {
+  transform: scale(1.04) !important;
+}
+
+.register-btn {
+  background: linear-gradient(135deg, #9333ea, #7c3aed) !important;
+  box-shadow: 0 4px 14px rgba(147, 51, 234, 0.35) !important;
+}
+
+.login-btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+}
+
+.employee-login-btn {
+  background: linear-gradient(135deg, #2563eb, #06b6d4) !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+  width: 100% !important;
+}

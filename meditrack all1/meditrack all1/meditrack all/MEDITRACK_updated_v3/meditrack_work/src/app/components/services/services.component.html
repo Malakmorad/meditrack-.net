@@ -1,0 +1,9 @@
+<div class="row g-4 justify-content-center">
+  <div class="col-lg-4 col-md-6 col-sm-12" *ngFor="let service of services">
+    <div class="service-card p-4 h-100 d-flex flex-column align-items-center text-center">
+      <div class="icon mb-3">{{service.icon}}</div>
+      <h5 class="service-title mb-2">{{service.title}}</h5>
+      <p class="service-desc">{{service.desc}}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<section class="testimonials-section py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-5">Testimonials</h2>
+    <div class="row g-4">
+      <div class="col-md-4" *ngFor="let item of testimonials">
+        <div class="card p-4 shadow-sm">
+          <p>{{ item.text }}</p>
+          <h6 class="fw-bold mt-3">– {{ item.author }}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

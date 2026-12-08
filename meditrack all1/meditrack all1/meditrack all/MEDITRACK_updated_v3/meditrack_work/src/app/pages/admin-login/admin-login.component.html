@@ -1,0 +1,37 @@
+<div class="login-page">
+    <div class="login-card">
+  
+      <div class="logo-row">
+        <div class="logo-icon">♥</div>
+        <span class="logo-text">MediTrack</span>
+      </div>
+  
+      <div class="admin-badge">Admin Portal</div>
+  
+      <h1 class="title">Welcome Back</h1>
+      <p class="subtitle">Sign in to your admin account</p>
+  
+      <div class="error-msg" *ngIf="errorMsg">✗ {{ errorMsg }}</div>
+  
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" [(ngModel)]="email" placeholder="admin@meditrack.com" class="form-input">
+      </div>
+  
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password"
+                 placeholder="Enter password" class="form-input">
+          <span class="eye-btn" (click)="showPassword = !showPassword">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </span>
+        </div>
+      </div>
+  
+      <button class="btn-login" (click)="login()">Sign In</button>
+  
+      <p class="hint">Demo: admin&#64;meditrack.com / admin123</p>
+    </div>
+  </div>
+

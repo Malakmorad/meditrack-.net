@@ -1,0 +1,271 @@
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+import cv2
+import numpy as np
+from deepface import DeepFace
+import uuid
+import os
+import pyodbc
+import json
+
+app = Flask(__name__)
+CORS(app)
+
+UPLOAD_DIR = "uploads"
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+# ========== SQL SERVER CONFIG ==========
+# !! غيّر القيم دي حسب إعداداتك !!
+DB_CONFIG = {
+    "server":   "localhost",          # اسم السيرفر أو الـ IP
+    "database": "CareConnect",        # اسم الداتا بيز
+    "driver":   "ODBC Driver 17 for SQL Server",
+    # استخدم Windows Authentication (بدون username/password)
+    "trusted_connection": "yes",
+    # أو لو عندك SQL Login فاعمل كومنت على السطر اللي فوق واكتب:
+    # "username": "sa",
+    # "password": "your_password",
+}
+
+def get_connection():
+    """بيعمل connection بالداتا بيز"""
+    conn_str = (
+        f"DRIVER={{{DB_CONFIG['driver']}}};"
+        f"SERVER={DB_CONFIG['server']};"
+        f"DATABASE={DB_CONFIG['database']};"
+    )
+    if DB_CONFIG.get("trusted_connection") == "yes":
+        conn_str += "Trusted_Connection=yes;"
+    else:
+        conn_str += (
+            f"UID={DB_CONFIG['username']};"
+            f"PWD={DB_CONFIG['password']};"
+        )
+    return pyodbc.connect(conn_str)
+
+
+# ========== EMBEDDING ==========
+def get_embedding(image_path):
+    result = DeepFace.represent(
+        img_path=image_path,
+        model_name="Facenet",
+        enforce_detection=False
+    )
+    return result[0]["embedding"]
+
+
+# ========== HOME ==========
+@app.route("/")
+def home():
+    return "Face Recognition API is running — CareConnect DB"
+
+
+# ========== 1. ENROLL ==========
+# بيحفظ الـ embedding في جدول Employees الموجود
+# بيستخدم عمود FaceEmbedding (nvarchar(max)) — لو مش موجود شوف التعليق جوا
+@app.route("/enroll", methods=["POST"])
+def enroll():
+    try:
+        name      = request.form.get("name", "").strip()
+        emp_id    = request.form.get("id", "").strip()   # ID موظف موجود في الداتا بيز
+        file      = request.files.get("image")
+
+        if not file:
+            return jsonify({"status": "error", "message": "No image uploaded"})
+
+        # احفظ الصورة مؤقتاً
+        temp_path = f"{UPLOAD_DIR}/enroll_{uuid.uuid4().hex}.jpg"
+        file.save(temp_path)
+
+        embedding = get_embedding(temp_path)
+        embedding_json = json.dumps(embedding)  # نحوله لـ JSON string
+
+        conn   = get_connection()
+        cursor = conn.cursor()
+
+        if emp_id:
+            # تحديث موظف موجود بالـ embedding
+            cursor.execute(
+                """
+                UPDATE Employees
+                SET FaceEmbedding = ?
+                WHERE EmployeeID = ?
+                """,
+                embedding_json, int(emp_id)
+            )
+            if cursor.rowcount == 0:
+                os.remove(temp_path)
+                conn.close()
+                return jsonify({"status": "not_found", "message": f"Employee ID {emp_id} not found"})
+
+            conn.commit()
+            conn.close()
+            os.remove(temp_path)
+            return jsonify({
+                "status": "success",
+                "message": f"Face enrolled for Employee ID {emp_id}",
+                "id": emp_id
+            })
+
+        else:
+            # إنشاء موظف جديد مع الـ embedding
+            cursor.execute(
+                """
+                INSERT INTO Employees (FullName, FaceEmbedding, IsActive, IsAvailable)
+                OUTPUT INSERTED.EmployeeID
+                VALUES (?, ?, 1, 1)
+                """,
+                name, embedding_json
+            )
+            row = cursor.fetchone()
+            new_id = row[0] if row else None
+            conn.commit()
+            conn.close()
+            os.remove(temp_path)
+            return jsonify({
+                "status": "success",
+                "message": "New employee enrolled",
+                "id": new_id,
+                "name": name
+            })
+
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)})
+
+
+# ========== 2. VERIFY ==========
+@app.route("/verify", methods=["POST"])
+def verify():
+    try:
+        emp_id = request.form.get("id", "").strip()
+        file   = request.files.get("image")
+
+        if not file:
+            return jsonify({"status": "error", "message": "No image uploaded"})
+
+        if not emp_id:
+            return jsonify({"status": "error", "message": "Employee ID is required"})
+
+        # جيب الـ embedding من الداتا بيز
+        conn   = get_connection()
+        cursor = conn.cursor()
+        cursor.execute(
+            "SELECT EmployeeID, FullName, FaceEmbedding FROM Employees WHERE EmployeeID = ?",
+            int(emp_id)
+        )
+        row = cursor.fetchone()
+        conn.close()
+
+        if not row:
+            return jsonify({"status": "not_found", "message": f"Employee ID {emp_id} not found"})
+
+        if not row[2]:
+            return jsonify({"status": "error", "message": "No face enrolled for this employee"})
+
+        stored_embedding = np.array(json.loads(row[2]))
+        emp_name         = row[1]
+
+        # احسب embedding الوجه الجديد
+        temp_path = f"{UPLOAD_DIR}/verify_{uuid.uuid4().hex}.jpg"
+        file.save(temp_path)
+        live_embedding = np.array(get_embedding(temp_path))
+        os.remove(temp_path)
+
+        distance = float(np.linalg.norm(stored_embedding - live_embedding))
+
+        if distance < 10:
+            return jsonify({
+                "status":   "success",
+                "message":  f"✅ Face matched — Welcome {emp_name}!",
+                "name":     emp_name,
+                "id":       emp_id,
+                "distance": round(distance, 4)
+            })
+        else:
+            return jsonify({
+                "status":   "failed",
+                "message":  "❌ Face not matched",
+                "distance": round(distance, 4)
+            })
+
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)})
+
+
+# ========== 3. GET ALL EMPLOYEES ==========
+@app.route("/employees", methods=["GET"])
+def employees():
+    try:
+        conn   = get_connection()
+        cursor = conn.cursor()
+        cursor.execute(
+            """
+            SELECT EmployeeID, FullName, Gender, ExperienceYears, Rating,
+                   IsAvailable, IsActive, CreatedAt,
+                   CASE WHEN FaceEmbedding IS NOT NULL THEN 1 ELSE 0 END AS HasFace
+            FROM Employees
+            ORDER BY EmployeeID
+            """
+        )
+        cols = [desc[0] for desc in cursor.description]
+        rows = cursor.fetchall()
+        conn.close()
+
+        result = []
+        for row in rows:
+            result.append(dict(zip(cols, [
+                str(v) if not isinstance(v, (int, float, bool, type(None))) else v
+                for v in row
+            ])))
+
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)})
+
+
+# ========== 4. SEARCH EMPLOYEE BY NAME ==========
+@app.route("/employees/search", methods=["GET"])
+def search_employees():
+    try:
+        query  = request.args.get("q", "").strip()
+        conn   = get_connection()
+        cursor = conn.cursor()
+        cursor.execute(
+            """
+            SELECT EmployeeID, FullName, IsAvailable,
+                   CASE WHEN FaceEmbedding IS NOT NULL THEN 1 ELSE 0 END AS HasFace
+            FROM Employees
+            WHERE FullName LIKE ?
+            ORDER BY FullName
+            """,
+            f"%{query}%"
+        )
+        cols = [desc[0] for desc in cursor.description]
+        rows = [dict(zip(cols, row)) for row in cursor.fetchall()]
+        conn.close()
+        return jsonify(rows)
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)})
+
+
+# ========== 5. DB HEALTH CHECK ==========
+@app.route("/health", methods=["GET"])
+def health():
+    try:
+        conn   = get_connection()
+        cursor = conn.cursor()
+        cursor.execute("SELECT COUNT(*) FROM Employees")
+        count = cursor.fetchone()[0]
+        conn.close()
+        return jsonify({
+            "status":          "ok",
+            "database":        "CareConnect",
+            "employees_count": count
+        })
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)})
+
+
+# ========== RUN ==========
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False, port=5000)

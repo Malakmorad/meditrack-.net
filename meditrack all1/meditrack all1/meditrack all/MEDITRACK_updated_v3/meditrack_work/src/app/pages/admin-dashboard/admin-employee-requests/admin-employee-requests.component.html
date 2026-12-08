@@ -1,0 +1,189 @@
+<div class="requests-page">
+
+  <div class="page-header">
+    <h1 class="page-title">Employee Requests</h1>
+    <p class="page-sub">Review employee applications before approving</p>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button class="tab-btn" [class.active]="filter === 'all'" (click)="setFilter('all')">
+      All <span class="count">{{ requests.length }}</span>
+    </button>
+    <button class="tab-btn pending" [class.active]="filter === 'pending'" (click)="setFilter('pending')">
+      Pending <span class="count">{{ pendingCount }}</span>
+    </button>
+    <button class="tab-btn approved" [class.active]="filter === 'approved'" (click)="setFilter('approved')">Approved</button>
+    <button class="tab-btn rejected" [class.active]="filter === 'rejected'" (click)="setFilter('rejected')">Rejected</button>
+  </div>
+
+  <!-- Requests List -->
+  <div class="requests-list">
+    <div class="request-card" *ngFor="let req of filtered" (click)="openModal(req)">
+      <div class="req-avatar">{{ req.name.charAt(0) }}</div>
+      <div class="req-info">
+        <div class="req-name">{{ req.name }}</div>
+        <div class="req-email">{{ req.email }}</div>
+        <div class="req-jobs">
+          <span class="job-tag" *ngFor="let j of req.jobTypes">{{ j }}</span>
+        </div>
+      </div>
+      <div class="req-meta">
+        <span class="req-date">{{ req.date }}</span>
+        <span class="status-badge" [class]="req.status">{{ req.status }}</span>
+      </div>
+      <div class="req-arrow">›</div>
+    </div>
+
+    <div class="empty" *ngIf="filtered.length === 0">No requests found.</div>
+  </div>
+
+</div>
+
+<!-- Modal Overlay -->
+<div class="modal-overlay" *ngIf="selectedRequest" (click)="closeModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-avatar">{{ selectedRequest.name.charAt(0) }}</div>
+      <div class="modal-title-info">
+        <h2>{{ selectedRequest.name }}</h2>
+        <span class="status-badge" [class]="selectedRequest.status">{{ selectedRequest.status }}</span>
+      </div>
+      <button class="close-btn" (click)="closeModal()">✕</button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+
+      <!-- Personal Info -->
+      <div class="section">
+        <h3 class="section-title">👤 Personal Information</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Email</span>
+            <span class="info-value">{{ selectedRequest.email }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Phone</span>
+            <span class="info-value">{{ selectedRequest.phone }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Gender</span>
+            <span class="info-value">{{ selectedRequest.gender }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Date of Birth</span>
+            <span class="info-value">{{ selectedRequest.dateOfBirth }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Governorate</span>
+            <span class="info-value">{{ selectedRequest.governorate }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Address</span>
+            <span class="info-value">{{ selectedRequest.address }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Postal Code</span>
+            <span class="info-value">{{ selectedRequest.postalCode }}</span>
+          </div>
+          <div class="info-item" *ngIf="selectedRequest.linkedinUrl">
+            <span class="info-label">LinkedIn</span>
+            <a class="info-link" [href]="selectedRequest.linkedinUrl" target="_blank">View Profile</a>
+          </div>
+          <div class="info-item" *ngIf="selectedRequest.portfolioUrl">
+            <span class="info-label">Portfolio</span>
+            <a class="info-link" [href]="selectedRequest.portfolioUrl" target="_blank">View Portfolio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job Info -->
+      <div class="section">
+        <h3 class="section-title">💼 Professional Information</h3>
+        <div class="info-grid">
+          <div class="info-item full">
+            <span class="info-label">Job Types</span>
+            <div class="tags-row">
+              <span class="job-tag" *ngFor="let j of selectedRequest.jobTypes">{{ j }}</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Years of Experience</span>
+            <span class="info-value">{{ selectedRequest.yearsOfExperience }} years</span>
+          </div>
+          <div class="info-item full">
+            <span class="info-label">Skills</span>
+            <span class="info-value">{{ selectedRequest.skills }}</span>
+          </div>
+          <div class="info-item full">
+            <span class="info-label">About</span>
+            <span class="info-value about">{{ selectedRequest.aboutMe }}</span>
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="availability">
+          <span class="info-label">Availability</span>
+          <div class="avail-tags">
+            <span class="avail-tag" [class.active]="selectedRequest.availableWeekdays">Weekdays</span>
+            <span class="avail-tag" [class.active]="selectedRequest.availableWeekends">Weekends</span>
+            <span class="avail-tag" [class.active]="selectedRequest.availableNightShift">Night Shift</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Files -->
+      <div class="section">
+        <h3 class="section-title">📄 Documents</h3>
+
+        <!-- CV -->
+        <div class="file-row" *ngIf="selectedRequest.cvFile">
+          <div class="file-info">
+            <span class="file-icon">📋</span>
+            <div>
+              <div class="file-name">{{ selectedRequest.cvFile }}</div>
+              <div class="file-type">CV / Resume</div>
+            </div>
+          </div>
+          <button class="btn-view-file" (click)="viewCV(selectedRequest.cvFile)">
+            View CV
+          </button>
+        </div>
+
+        <!-- Certificates -->
+        <div class="file-row" *ngFor="let cert of selectedRequest.certificates">
+          <div class="file-info">
+            <span class="file-icon">🎓</span>
+            <div>
+              <div class="file-name">{{ cert }}</div>
+              <div class="file-type">Certificate</div>
+            </div>
+          </div>
+          <button class="btn-view-file" (click)="viewCertificate(cert)">
+            View
+          </button>
+        </div>
+
+        <div class="no-files" *ngIf="!selectedRequest.cvFile && selectedRequest.certificates.length === 0">
+          No documents uploaded.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer" *ngIf="selectedRequest.status === 'pending'">
+      <button class="btn-reject" (click)="reject(selectedRequest)">✗ Reject</button>
+      <button class="btn-approve" (click)="approve(selectedRequest)">✓ Approve</button>
+    </div>
+
+    <div class="modal-footer done" *ngIf="selectedRequest.status !== 'pending'">
+      <span class="done-msg approved-msg" *ngIf="selectedRequest.status === 'approved'">✓ This employee has been approved</span>
+      <span class="done-msg rejected-msg" *ngIf="selectedRequest.status === 'rejected'">✗ This employee has been rejected</span>
+    </div>
+
+  </div>
+</div>

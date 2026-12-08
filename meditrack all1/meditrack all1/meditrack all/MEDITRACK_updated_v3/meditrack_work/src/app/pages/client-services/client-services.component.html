@@ -1,0 +1,61 @@
+<div class="cs-page">
+
+  <!-- ════ HEADER ════ -->
+  <div class="cs-header">
+    <div>
+      <h2 class="cs-title">
+        <mat-icon>medical_services</mat-icon>
+        Available Services
+      </h2>
+      <p class="cs-sub">Browse and book the right care for your family</p>
+    </div>
+  </div>
+
+  <!-- ════ SEARCH + FILTER BAR ════ -->
+  <div class="cs-toolbar">
+    <div class="search-wrap">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search services..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearch()"
+      >
+    </div>
+
+    <div class="filter-chips">
+      <button
+        class="chip"
+        *ngFor="let cat of categories"
+        [class.active]="activeFilter === cat"
+        (click)="setFilter(cat)">
+        {{ cat }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ════ SERVICES GRID ════ -->
+  <div class="cs-grid" *ngIf="filtered.length > 0">
+    <a
+      class="service-card"
+      *ngFor="let s of filtered"
+      [routerLink]="s.route">
+      <div class="svc-icon">{{ s.icon }}</div>
+      <h5 class="svc-title">{{ s.title }}</h5>
+      <p class="svc-desc">{{ s.desc }}</p>
+      <div class="svc-link">
+        <span>View Specialists</span>
+        <mat-icon>arrow_forward</mat-icon>
+      </div>
+    </a>
+  </div>
+
+  <!-- Empty state -->
+  <div class="cs-empty" *ngIf="filtered.length === 0">
+    <mat-icon>search_off</mat-icon>
+    <p>No services match your search</p>
+    <button class="chip active" (click)="searchQuery = ''; setFilter('All')">Clear filters</button>
+  </div>
+
+</div>

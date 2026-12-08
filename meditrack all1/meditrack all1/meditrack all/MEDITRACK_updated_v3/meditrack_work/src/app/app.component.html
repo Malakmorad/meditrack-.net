@@ -1,0 +1,6 @@
+<app-header *ngIf="showHeader"></app-header>
+<main class="flex-grow-1">
+    <router-outlet></router-outlet>
+</main>
+<app-footer *ngIf="showFooter"></app-footer>
+<app-ai-chat-widget *ngIf="showChat"></app-ai-chat-widget>

@@ -1,0 +1,63 @@
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-profile">
+      <div class="avatar-circle">
+        <img *ngIf="profilePhoto" [src]="profilePhoto" alt="Profile" class="avatar-img">
+        <span *ngIf="!profilePhoto">{{ initials }}</span>
+      </div>
+      <div class="emp-name">{{ employeeName }}</div>
+      <div class="emp-role">{{ jobTitle }}</div>
+      <div class="avail-badge" [class.available]="isAvailable" [class.unavailable]="!isAvailable">
+        <mat-icon>{{ isAvailable ? 'check_circle' : 'cancel' }}</mat-icon>
+        {{ isAvailable ? 'Available' : 'Unavailable' }}
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Profile</div>
+
+      <a class="nav-item" [class.active]="activeSection === 'view-profile'" (click)="navigate('view-profile')">
+        <mat-icon>person</mat-icon>
+        <span>View Profile</span>
+      </a>
+
+      <a class="nav-item" [class.active]="activeSection === 'update-profile'" (click)="navigate('update-profile')">
+        <mat-icon>edit</mat-icon>
+        <span>Update Profile</span>
+      </a>
+
+      <div class="nav-section-label">Work</div>
+
+      <a class="nav-item" [class.active]="activeSection === 'requests'" (click)="navigate('requests')">
+        <mat-icon>inbox</mat-icon>
+        <span>Requests</span>
+        <span class="badge" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
+      </a>
+
+      <a class="nav-item" [class.active]="activeSection === 'ratings'" (click)="navigate('ratings')">
+        <mat-icon>star</mat-icon>
+        <span>Ratings</span>
+      </a>
+
+      <a class="nav-item" [class.active]="activeSection === 'reservations'" (click)="navigate('reservations')">
+        <mat-icon>calendar_month</mat-icon>
+        <span>Reservations</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="nav-item logout" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

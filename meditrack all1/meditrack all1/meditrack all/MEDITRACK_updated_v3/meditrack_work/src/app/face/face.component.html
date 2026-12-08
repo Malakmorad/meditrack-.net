@@ -1,0 +1,154 @@
+<div class="app-wrapper">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">CareConnect</span>
+        <span class="brand-sub">Face Recognition</span>
+      </div>
+      <div class="db-badge">
+        <span class="db-dot"></span>
+        SQL Server Connected
+      </div>
+    </header>
+  
+    <!-- TAB SWITCHER -->
+    <nav class="tab-nav">
+      <div class="tab-btn" [class.active]="mode === 'enroll'" (click)="setMode('enroll')">
+        <span class="tab-icon">👤</span> Enroll
+      </div>
+      <div class="tab-btn" [class.active]="mode === 'verify'" (click)="setMode('verify')">
+        <span class="tab-icon">🔍</span> Verify
+      </div>
+    </nav>
+  
+    <main class="main-grid">
+  
+      <!-- LEFT: Camera -->
+      <section class="camera-panel">
+        <div class="camera-frame" [class.has-capture]="capturedDataUrl">
+          <video #vid autoplay muted></video>
+          <img *ngIf="capturedDataUrl" [src]="capturedDataUrl" alt="Captured" class="captured-img" />
+          <div class="camera-overlay" *ngIf="!capturedDataUrl">
+            <div class="face-guide"></div>
+            <div class="camera-hint">Position face within the frame</div>
+          </div>
+          <div class="camera-status-bar" *ngIf="capturedDataUrl">
+            <span>✓</span> Photo captured
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button class="btn btn-capture" (click)="capture()" *ngIf="!capturedDataUrl" [disabled]="!cameraReady">
+            📷 Capture Photo
+          </button>
+          <button class="btn btn-retake" (click)="retake()" *ngIf="capturedDataUrl">
+            🔄 Retake
+          </button>
+        </div>
+      </section>
+  
+      <!-- RIGHT: Form -->
+      <section class="form-panel">
+  
+        <!-- ENROLL -->
+        <div class="form-body" *ngIf="mode === 'enroll'">
+          <h2 class="form-title">Enroll Employee Face</h2>
+          <p class="form-subtitle">سجّل وجه الموظف باستخدام الـ ID بتاعه في الداتا بيز</p>
+  
+          <div class="field-group">
+            <label class="field-label">Employee ID <span class="required">*</span></label>
+            <input class="field-input" type="text" [(ngModel)]="empIdEnroll" placeholder="e.g. 5" />
+            <span class="field-hint">الـ ID الموجود في جدول Employees</span>
+          </div>
+  
+          <button class="btn btn-primary btn-full" (click)="enroll()" [disabled]="isLoading || !imageBlob">
+            <span *ngIf="!isLoading">✦ Enroll & Generate Face ID</span>
+            <span *ngIf="isLoading" class="loading-dots">Processing<span>.</span><span>.</span><span>.</span></span>
+          </button>
+  
+          <!-- Face ID Result -->
+          <div class="faceid-result" *ngIf="enrolledFaceId">
+            <div class="faceid-label">Face ID Generated</div>
+            <div class="faceid-value">{{ enrolledFaceId }}</div>
+            <div class="faceid-hint">احتفظ بالـ Face ID ده عشان تعمل Verify</div>
+          </div>
+        </div>
+  
+        <!-- VERIFY -->
+        <div class="form-body" *ngIf="mode === 'verify'">
+          <h2 class="form-title">Verify Identity</h2>
+          <p class="form-subtitle">ابحث عن الموظف أو أدخل الـ Face ID مباشرة</p>
+  
+          <!-- Search -->
+          <div class="field-group">
+            <label class="field-label">Search Employee by Name</label>
+            <div class="search-wrapper">
+              <input class="field-input" type="text" [(ngModel)]="searchQuery"
+                (input)="searchEmployees()" placeholder="ابحث بالاسم..." />
+              <span class="search-icon">🔍</span>
+            </div>
+            <div class="search-dropdown" *ngIf="searchResults.length > 0">
+              <div class="search-item" *ngFor="let emp of searchResults" (click)="selectEmployee(emp)">
+                <span class="emp-avatar">{{ emp.FullName.charAt(0) }}</span>
+                <div class="emp-info">
+                  <span class="emp-name">{{ emp.FullName }}</span>
+                  <span class="emp-id">#{{ emp.Id }}</span>
+                </div>
+                <span class="face-badge" [class.enrolled]="emp.HasFace">
+                  {{ emp.HasFace ? '✓ Face ID: ' + emp.FaceId : 'No face' }}
+                </span>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Selected Employee -->
+          <div class="selected-card" *ngIf="selectedEmployee">
+            <div class="selected-avatar">{{ selectedEmployee.FullName.charAt(0) }}</div>
+            <div class="selected-info">
+              <span class="selected-name">{{ selectedEmployee.FullName }}</span>
+              <span class="selected-id">ID: {{ selectedEmployee.Id }}</span>
+            </div>
+            <span class="face-badge" [class.enrolled]="selectedEmployee.HasFace">
+              {{ selectedEmployee.HasFace ? '✓ Enrolled' : '✗ No face' }}
+            </span>
+          </div>
+  
+          <!-- Face ID Input -->
+          <div class="field-group">
+            <label class="field-label">Face ID <span class="required">*</span></label>
+            <input class="field-input" type="text" [(ngModel)]="faceId"
+              placeholder="e.g. FACE-A1B2C3D4" />
+            <span class="field-hint">الـ Face ID اللي اتولد وقت الـ Enroll</span>
+          </div>
+  
+          <button class="btn btn-verify btn-full" (click)="verify()" [disabled]="isLoading || !imageBlob">
+            <span *ngIf="!isLoading">⬡ Verify Identity</span>
+            <span *ngIf="isLoading" class="loading-dots">Analyzing<span>.</span><span>.</span><span>.</span></span>
+          </button>
+        </div>
+  
+        <!-- STATUS -->
+        <div class="status-message" *ngIf="message"
+          [class.status-success]="statusType === 'success'"
+          [class.status-error]="statusType === 'error'"
+          [class.status-warning]="statusType === 'warning'"
+          [class.status-loading]="statusType === 'loading'">
+          <span class="status-icon">
+            <ng-container [ngSwitch]="statusType">
+              <span *ngSwitchCase="'success'">✅</span>
+              <span *ngSwitchCase="'error'">❌</span>
+              <span *ngSwitchCase="'warning'">📸</span>
+              <span *ngSwitchCase="'loading'">⏳</span>
+              <span *ngSwitchDefault>ℹ️</span>
+            </ng-container>
+          </span>
+          {{ message }}
+        </div>
+  
+      </section>
+    </main>
+  
+    <canvas #canvas hidden></canvas>
+  </div>
+  

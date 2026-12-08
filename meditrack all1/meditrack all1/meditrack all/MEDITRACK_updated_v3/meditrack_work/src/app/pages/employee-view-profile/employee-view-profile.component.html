@@ -1,0 +1,99 @@
+<div class="page-wrapper">
+  <div class="page-top-bar">
+    <h2 class="page-title">My Profile</h2>
+    <button mat-stroked-button class="edit-btn" (click)="goToUpdate()">
+      <mat-icon>edit</mat-icon> Edit Profile
+    </button>
+  </div>
+
+  <!-- Loading state -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading your profile...</p>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="profile-card" *ngIf="profile && !isLoading">
+
+    <!-- Header: avatar + name + rating -->
+    <div class="profile-header">
+      <div class="avatar-lg">
+        <img *ngIf="profile.photo" [src]="profile.photo" alt="Profile">
+        <span *ngIf="!profile.photo">{{ initials }}</span>
+      </div>
+      <div class="header-info">
+        <h3>{{ profile.fullName || '—' }}</h3>
+        <p class="job-title">{{ profile.jobTypes?.join(', ') || profile.specialty || '—' }}</p>
+        <div class="stars-row">
+          <mat-icon *ngFor="let s of starsArray(profile.rating)">star</mat-icon>
+          <mat-icon *ngFor="let s of emptyStars(profile.rating)">star_border</mat-icon>
+          <span class="rating-text">{{ profile.rating || '0' }} ({{ profile.reviewCount || 0 }} reviews)</span>
+        </div>
+        <div class="avail-chip" [class.yes]="profile.isAvailable">
+          <mat-icon>{{ profile.isAvailable ? 'check_circle' : 'cancel' }}</mat-icon>
+          {{ profile.isAvailable ? 'Available for booking' : 'Currently unavailable' }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Grid -->
+    <div class="info-grid">
+
+      <div class="info-item">
+        <span class="info-label"><mat-icon>phone</mat-icon> Phone</span>
+        <span class="info-value">{{ profile.phone || profile.phoneNumber || '—' }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label"><mat-icon>cake</mat-icon> Date of Birth</span>
+        <span class="info-value">{{ profile.dob || profile.dateOfBirth || '—' }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label"><mat-icon>wc</mat-icon> Gender</span>
+        <span class="info-value">{{ profile.gender || '—' }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label"><mat-icon>location_city</mat-icon> Governorate</span>
+        <span class="info-value">{{ profile.governorate || '—' }}</span>
+      </div>
+
+      <div class="info-item full-col">
+        <span class="info-label"><mat-icon>home</mat-icon> Address</span>
+        <span class="info-value">
+          {{ profile.houseNumber || profile.address || '—' }}
+          <ng-container *ngIf="profile.postalCode"> · Postal: {{ profile.postalCode }}</ng-container>
+        </span>
+      </div>
+
+      <div class="info-item full-col">
+        <span class="info-label"><mat-icon>schedule</mat-icon> Experience</span>
+        <span class="info-value">
+          {{ profile.yearsOfExperience || profile.experienceYears || '—' }}
+          <ng-container *ngIf="profile.yearsOfExperience || profile.experienceYears"> years</ng-container>
+        </span>
+      </div>
+
+      <div class="info-item full-col" *ngIf="profile.aboutMe || profile.bio">
+        <span class="info-label"><mat-icon>info</mat-icon> About Me</span>
+        <span class="info-value about-me">{{ profile.aboutMe || profile.bio }}</span>
+      </div>
+
+      <div class="info-item full-col" *ngIf="profile.skills">
+        <span class="info-label"><mat-icon>psychology</mat-icon> Skills</span>
+        <div class="skills-chips">
+          <span class="chip" *ngFor="let skill of profile.skills?.split(',')">{{ skill.trim() }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="!profile && !isLoading">
+    <mat-icon>person_off</mat-icon>
+    <p>No profile data found. Please complete your profile.</p>
+    <button mat-raised-button color="primary" (click)="goToUpdate()">Complete Profile</button>
+  </div>
+</div>
