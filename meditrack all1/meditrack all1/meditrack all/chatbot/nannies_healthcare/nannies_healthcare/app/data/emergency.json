@@ -1,0 +1,55 @@
+[
+  {
+    "id": "emergency_001",
+    "question": "Severe allergic reaction (anaphylaxis)",
+    "summary": "Immediate response required for severe allergic reactions including use of epinephrine auto-injector if available",
+    "keywords": ["allergy", "anaphylaxis", "epinephrine", "emergency"],
+    "severity": "critical",
+    "steps": [
+      "Recognize symptoms: difficulty breathing, swelling, hives",
+      "Call emergency services immediately (911)",
+      "Administer epinephrine auto-injector if available and trained",
+      "Keep child calm and in comfortable position",
+      "Monitor breathing and vital signs",
+      "Stay with child until emergency services arrive"
+    ],
+    "source": "Emergency Medical Response Protocol"
+  },
+  {
+    "id": "emergency_002",
+    "question": "Head injury or concussion",
+    "summary": "Proper assessment and immediate medical attention for head injuries to prevent complications",
+    "keywords": ["head injury", "concussion", "trauma", "emergency"],
+    "severity": "high",
+    "steps": [
+      "Assess level of consciousness",
+      "Check for visible injuries or bleeding",
+      "Monitor for signs of concussion (dizziness, nausea, confusion)",
+      "Keep child still and calm",
+      "Call emergency services if severe",
+      "Contact parents immediately",
+      "Document incident details"
+    ],
+    "source": "Trauma Response Guidelines"
+  },
+  {
+    "id": "emergency_003",
+    "question": "Seizure or convulsion",
+    "summary": "Safe management of seizures to prevent injury and ensure proper medical care",
+    "keywords": ["seizure", "convulsion", "epilepsy", "emergency"],
+    "severity": "high",
+    "steps": [
+      "Stay calm and keep others away",
+      "Clear area of dangerous objects",
+      "Do not restrain the child",
+      "Do not put anything in the mouth",
+      "Time the seizure duration",
+      "Call emergency services if seizure lasts more than 5 minutes",
+      "Place child on side after seizure",
+      "Monitor breathing and consciousness",
+      "Contact parents and healthcare provider"
+    ],
+    "source": "Neurological Emergency Protocol"
+  }
+]
+

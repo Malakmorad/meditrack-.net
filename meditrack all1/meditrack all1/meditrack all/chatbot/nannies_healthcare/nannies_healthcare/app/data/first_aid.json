@@ -1,0 +1,71 @@
+[
+  {
+    "id": "first_aid_001",
+    "question": "Minor cuts and scrapes",
+    "summary": "Proper cleaning and bandaging of minor wounds to prevent infection",
+    "keywords": ["cut", "scrape", "wound", "bandage", "first aid"],
+    "severity": "low",
+    "steps": [
+      "Wash hands before treating",
+      "Clean the wound with clean water",
+      "Apply gentle pressure to stop bleeding",
+      "Apply antibiotic ointment if available",
+      "Cover with sterile bandage",
+      "Change bandage daily or when wet",
+      "Watch for signs of infection"
+    ],
+    "source": "First Aid Manual"
+  },
+  {
+    "id": "first_aid_002",
+    "question": "Burns (minor)",
+    "summary": "Immediate cooling and protection of minor burns to reduce damage and pain",
+    "keywords": ["burn", "heat", "injury", "first aid"],
+    "severity": "medium",
+    "steps": [
+      "Remove child from heat source",
+      "Cool the burn with cool (not cold) running water for 10-15 minutes",
+      "Do not use ice",
+      "Cover with clean, non-stick bandage",
+      "Do not break blisters",
+      "Give pain relief if appropriate",
+      "Seek medical attention if burn is large or severe"
+    ],
+    "source": "Burn Care Protocol"
+  },
+  {
+    "id": "first_aid_003",
+    "question": "Nosebleed",
+    "summary": "Proper technique to stop nosebleeds safely and effectively",
+    "keywords": ["nosebleed", "bleeding", "first aid"],
+    "severity": "low",
+    "steps": [
+      "Keep child calm and seated",
+      "Lean child slightly forward",
+      "Pinch nostrils together for 10 minutes",
+      "Apply ice pack to bridge of nose if available",
+      "Do not tilt head back",
+      "If bleeding continues after 20 minutes, seek medical attention",
+      "Avoid picking or blowing nose after bleeding stops"
+    ],
+    "source": "First Aid Guidelines"
+  },
+  {
+    "id": "first_aid_004",
+    "question": "Sprains and strains",
+    "summary": "RICE method for treating sprains and strains to reduce swelling and promote healing",
+    "keywords": ["sprain", "strain", "injury", "RICE", "first aid"],
+    "severity": "medium",
+    "steps": [
+      "Rest the injured area",
+      "Ice the injury for 15-20 minutes every 2-3 hours",
+      "Compress with elastic bandage (not too tight)",
+      "Elevate the injured area above heart level",
+      "Monitor for severe pain or inability to move",
+      "Seek medical attention if symptoms worsen"
+    ],
+    "source": "Sports Medicine Protocol"
+  }
+]
+
+

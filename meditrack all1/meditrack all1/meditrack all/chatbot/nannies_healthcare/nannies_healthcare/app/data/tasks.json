@@ -1,0 +1,48 @@
+[
+  {
+    "id": "task_001",
+    "question": "Daily medication reminder",
+    "summary": "Set up a system to remind children to take their medications on time",
+    "keywords": ["medication", "reminder", "daily", "schedule"],
+    "severity": "high",
+    "steps": [
+      "Create a medication schedule",
+      "Set alarms or reminders",
+      "Verify medication is taken",
+      "Document in care log",
+      "Notify parents of any missed doses"
+    ],
+    "source": "Care Management Protocol"
+  },
+  {
+    "id": "task_002",
+    "question": "Meal planning for special dietary needs",
+    "summary": "Plan and prepare meals according to the child's dietary restrictions and nutritional requirements",
+    "keywords": ["meal planning", "diet", "nutrition", "special needs"],
+    "severity": "medium",
+    "steps": [
+      "Review dietary restrictions",
+      "Plan balanced meals",
+      "Prepare meals according to schedule",
+      "Monitor food intake",
+      "Document any reactions or concerns"
+    ],
+    "source": "Nutritional Care Guidelines"
+  },
+  {
+    "id": "task_003",
+    "question": "Physical activity and exercise routine",
+    "summary": "Implement age-appropriate physical activities to promote healthy development",
+    "keywords": ["exercise", "physical activity", "development", "health"],
+    "severity": "low",
+    "steps": [
+      "Assess child's physical capabilities",
+      "Plan age-appropriate activities",
+      "Schedule regular exercise time",
+      "Monitor child's response",
+      "Adjust activities as needed"
+    ],
+    "source": "Child Development Guidelines"
+  }
+]
+

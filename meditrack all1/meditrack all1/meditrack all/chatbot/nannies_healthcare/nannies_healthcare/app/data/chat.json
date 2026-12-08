@@ -1,0 +1,33 @@
+[
+  {
+    "id": "chat_001",
+    "question": "How should I handle a child's fever?",
+    "summary": "For fevers in children, monitor temperature, keep them hydrated, and use appropriate medication as directed by a healthcare provider.",
+    "keywords": ["fever", "child", "temperature", "hydration"],
+    "severity": "medium",
+    "steps": [
+      "Take the child's temperature",
+      "Keep the child hydrated",
+      "Use fever-reducing medication if recommended by a doctor",
+      "Monitor for other symptoms",
+      "Contact healthcare provider if fever persists or worsens"
+    ],
+    "source": "Pediatric Care Guidelines"
+  },
+  {
+    "id": "chat_002",
+    "question": "What should I do if a child is choking?",
+    "summary": "For choking children, perform age-appropriate first aid: back blows and chest thrusts for infants, Heimlich maneuver for older children.",
+    "keywords": ["choking", "emergency", "first aid", "child"],
+    "severity": "high",
+    "steps": [
+      "Assess if the child can cough or speak",
+      "For infants: Perform back blows and chest thrusts",
+      "For older children: Perform Heimlich maneuver",
+      "Call emergency services if the object is not dislodged",
+      "Continue until help arrives or object is removed"
+    ],
+    "source": "Emergency Response Protocol"
+  }
+]
+
